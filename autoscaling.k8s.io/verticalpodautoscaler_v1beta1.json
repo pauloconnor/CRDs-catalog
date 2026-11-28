@@ -1,0 +1,75 @@
+{
+  "type": "object",
+  "properties": {
+    "spec": {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "targetRef": {
+          "type": "object"
+        },
+        "updatePolicy": {
+          "type": "object",
+          "properties": {
+            "minReplicas": {
+              "type": "integer"
+            },
+            "updateMode": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "resourcePolicy": {
+          "type": "object",
+          "properties": {
+            "containerPolicies": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "containerName": {
+                    "type": "string"
+                  },
+                  "controlledValues": {
+                    "type": "string",
+                    "enum": [
+                      "RequestsAndLimits",
+                      "RequestsOnly"
+                    ]
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "Auto",
+                      "Off"
+                    ]
+                  },
+                  "minAllowed": {
+                    "type": "object"
+                  },
+                  "maxAllowed": {
+                    "type": "object"
+                  },
+                  "controlledResources": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "cpu",
+                        "memory"
+                      ]
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
