@@ -13,7 +13,7 @@
       "type": "object"
     },
     "spec": {
-      "description": "GroupSpec defines the desired state of Group.\n\nContains information about an IAM group entity.\n\nThis data type is used as a response element in the following operations:\n\n   * CreateGroup\n\n   * GetGroup\n\n   * ListGroups",
+      "description": "GroupSpec defines the desired state of Group.\n\nContains information about an IAM group entity.\n\nThis data type is used as a response element in the following operations:\n\n   * CreateGroup (https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateGroup.html)\n\n   * GetGroup (https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetGroup.html)\n\n   * ListGroups (https://docs.aws.amazon.com/IAM/latest/APIReference/API_ListGroups.html)",
       "properties": {
         "inlinePolicies": {
           "additionalProperties": {
@@ -79,6 +79,10 @@
               "description": "OwnerAccountID is the AWS Account ID of the account that owns the\nbackend AWS service API resource.",
               "type": "string"
             },
+            "partition": {
+              "description": "Partition is the AWS partition in which the resource exists or will exist",
+              "type": "string"
+            },
             "region": {
               "description": "Region is the AWS region in which the resource exists or will exist.",
               "type": "string"
@@ -104,6 +108,11 @@
               "message": {
                 "description": "A human readable message indicating details about the transition.",
                 "type": "string"
+              },
+              "observedGeneration": {
+                "description": "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration\nis 9, the condition is out of date with respect to the current state of the instance.",
+                "format": "int64",
+                "type": "integer"
               },
               "reason": {
                 "description": "The reason for the condition's last transition.",
