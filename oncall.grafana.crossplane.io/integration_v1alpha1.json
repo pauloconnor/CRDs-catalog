@@ -26,6 +26,10 @@
         },
         "forProvider": {
           "properties": {
+            "acknowledgeTimeout": {
+              "description": "86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.\nSeconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.",
+              "type": "number"
+            },
             "defaultRoute": {
               "description": "(Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)\nThe Default route for all alerts from the given integration",
               "items": {
@@ -255,7 +259,7 @@
               "type": "array"
             },
             "dynamicLabels": {
-              "description": "to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource).\nA list of string-to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource).",
+              "description": "to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.\nA list of string-to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.",
               "items": {
                 "additionalProperties": {
                   "type": "string"
@@ -265,7 +269,7 @@
               "type": "array"
             },
             "labels": {
-              "description": "to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource).\nA list of string-to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource).",
+              "description": "to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.\nA list of string-to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.",
               "items": {
                 "additionalProperties": {
                   "type": "string"
@@ -551,6 +555,10 @@
         "initProvider": {
           "description": "THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler.",
           "properties": {
+            "acknowledgeTimeout": {
+              "description": "86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.\nSeconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.",
+              "type": "number"
+            },
             "defaultRoute": {
               "description": "(Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)\nThe Default route for all alerts from the given integration",
               "items": {
@@ -780,7 +788,7 @@
               "type": "array"
             },
             "dynamicLabels": {
-              "description": "to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource).\nA list of string-to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource).",
+              "description": "to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.\nA list of string-to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.",
               "items": {
                 "additionalProperties": {
                   "type": "string"
@@ -790,7 +798,7 @@
               "type": "array"
             },
             "labels": {
-              "description": "to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource).\nA list of string-to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource).",
+              "description": "to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.\nA list of string-to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.",
               "items": {
                 "additionalProperties": {
                   "type": "string"
@@ -1178,6 +1186,10 @@
       "properties": {
         "atProvider": {
           "properties": {
+            "acknowledgeTimeout": {
+              "description": "86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.\nSeconds (60-86400) after a user acknowledges an alert group before it's unacknowledged and escalation starts again. Only applies to acknowledgements by users, not to acknowledgements from the alert source. Omit it to turn the timeout off.",
+              "type": "number"
+            },
             "defaultRoute": {
               "description": "(Block List, Min: 1, Max: 1) The Default route for all alerts from the given integration (see below for nested schema)\nThe Default route for all alerts from the given integration",
               "items": {
@@ -1251,7 +1263,7 @@
               "type": "array"
             },
             "dynamicLabels": {
-              "description": "to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource).\nA list of string-to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource).",
+              "description": "to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.\nA list of string-to-string mappings for dynamic labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are Jinja2 templates evaluated when an alert is received, and are not restricted.",
               "items": {
                 "additionalProperties": {
                   "type": "string"
@@ -1264,8 +1276,12 @@
               "description": "(String) The ID of this resource.",
               "type": "string"
             },
+            "inboundEmail": {
+              "description": "(String) The inbound email address for the integration. Only available for integration type inbound_email.\nThe inbound email address for the integration. Only available for integration type `inbound_email`.",
+              "type": "string"
+            },
             "labels": {
-              "description": "to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource).\nA list of string-to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource).",
+              "description": "to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the grafana_oncall_label datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.\nA list of string-to-string mappings for static labels. Each map must include one key named \"key\" and one key named \"value\" (using the `grafana_oncall_label` datasource). Keys are 1-63 characters, can only contain alphanumeric characters or underscores, and must start and end with a letter. Values are 1-63 characters, can only contain alphanumeric characters, hyphens, underscores and periods, must start with a letter and must end with a letter or digit.",
               "items": {
                 "additionalProperties": {
                   "type": "string"
@@ -1518,6 +1534,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
