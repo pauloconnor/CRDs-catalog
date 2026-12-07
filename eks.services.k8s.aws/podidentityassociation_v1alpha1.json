@@ -93,6 +93,82 @@
         "targetRoleARN": {
           "description": "The Amazon Resource Name (ARN) of the target IAM role to associate with the\nservice account. This role is assumed by using the EKS Pod Identity association\nrole, then the credentials for this role are injected into the Pod.\n\nWhen you run applications on Amazon EKS, your application might need to access\nAmazon Web Services resources from a different role that exists in the same\nor different Amazon Web Services account. For example, your application running\nin \u201cAccount A\u201d might need to access resources, such as Amazon S3 buckets\nin \u201cAccount B\u201d or within \u201cAccount A\u201d itself. You can create a association\nto access Amazon Web Services resources in \u201cAccount B\u201d by creating two\nIAM roles: a role in \u201cAccount A\u201d and a role in \u201cAccount B\u201d (which\ncan be the same or different account), each with the necessary trust and\npermission policies. After you provide these roles in the IAM role and Target\nIAM role fields, EKS will perform role chaining to ensure your application\ngets the required permissions. This means Role A will assume Role B, allowing\nyour Pods to securely access resources like S3 buckets in the target account.",
           "type": "string"
+        },
+        "targetRoleRef": {
+          "description": "AWSResourceReferenceWrapper provides a wrapper around *AWSResourceReference\ntype to provide more user friendly syntax for references using 'from' field\nEx:\nAPIIDRef:\n\n\tfrom:\n\t  name: my-api",
+          "properties": {
+            "from": {
+              "description": "AWSResourceReference provides all the values necessary to reference another\nk8s resource for finding the identifier(Id/ARN/Name)",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "namespace": {
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
+        },
+        "workloadIdentityConfig": {
+          "description": "The workload identity configuration for the association. Workload identity\ngives each workload a SPIFFE ID in addition to the permissions that the IAM\nrole grants. By default, the SPIFFE ID is carried in the workload's Amazon\nWeb Services credentials, with no additional configuration. It can also be\ndelivered as an X.509 certificate or a JWT. Workload identity applies only\nto Pods that are created after it's enabled.\n\nTo enable workload identity, set enabled to true and provide templateArn\nand providerArn. You can't enable workload identity on an association that\nalso sets targetRoleArn.\n\nYou create the workload identity template, its policy, and the IAM Workload\nIdentity Provider before you create the association. EKS Pod Identity doesn't\ncreate them for you. The trust policy of the IAM role in roleArn must also\nallow the sts:SetContext action in addition to sts:AssumeRole. EKS Pod Identity\ncan't add this permission. If it's missing, credential requests from workloads\nthat use this association fail.",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "providerARN": {
+              "type": "string"
+            },
+            "providerRef": {
+              "description": "Reference field for ProviderARN",
+              "properties": {
+                "from": {
+                  "description": "AWSResourceReference provides all the values necessary to reference another\nk8s resource for finding the identifier(Id/ARN/Name)",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "namespace": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
+            "templateARN": {
+              "type": "string"
+            },
+            "templateRef": {
+              "description": "Reference field for TemplateARN",
+              "properties": {
+                "from": {
+                  "description": "AWSResourceReference provides all the values necessary to reference another\nk8s resource for finding the identifier(Id/ARN/Name)",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "namespace": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
         }
       },
       "required": [
@@ -114,6 +190,10 @@
             },
             "ownerAccountID": {
               "description": "OwnerAccountID is the AWS Account ID of the account that owns the\nbackend AWS service API resource.",
+              "type": "string"
+            },
+            "partition": {
+              "description": "Partition is the AWS partition in which the resource exists or will exist",
               "type": "string"
             },
             "region": {
@@ -149,6 +229,11 @@
               "message": {
                 "description": "A human readable message indicating details about the transition.",
                 "type": "string"
+              },
+              "observedGeneration": {
+                "description": "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration\nis 9, the condition is out of date with respect to the current state of the instance.",
+                "format": "int64",
+                "type": "integer"
               },
               "reason": {
                 "description": "The reason for the condition's last transition.",
