@@ -11443,6 +11443,14 @@ iam.services.k8s.aws:
     filename: iam.services.k8s.aws/servicelinkedrole_v1alpha1.json
     kind: ServiceLinkedRole
     name: servicelinkedrole_v1alpha1
+  - apiVersion: iam.services.k8s.aws/v1alpha1
+    filename: iam.services.k8s.aws/workloadidentityprovider_v1alpha1.json
+    kind: WorkloadIdentityProvider
+    name: workloadidentityprovider_v1alpha1
+  - apiVersion: iam.services.k8s.aws/v1alpha1
+    filename: iam.services.k8s.aws/workloadidentitytemplate_v1alpha1.json
+    kind: WorkloadIdentityTemplate
+    name: workloadidentitytemplate_v1alpha1
 iap.cnrm.cloud.google.com:
   - apiVersion: iap.cnrm.cloud.google.com/v1beta1
     filename: iap.cnrm.cloud.google.com/iapbrand_v1beta1.json
