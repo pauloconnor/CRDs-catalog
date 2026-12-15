@@ -1166,6 +1166,18 @@ apimanagement.azure.m.upbound.io:
     filename: apimanagement.azure.m.upbound.io/customdomain_v1beta1.json
     kind: CustomDomain
     name: customdomain_v1beta1
+  - apiVersion: apimanagement.azure.m.upbound.io/v1beta1
+    filename: apimanagement.azure.m.upbound.io/groupuser_v1beta1.json
+    kind: GroupUser
+    name: groupuser_v1beta1
+  - apiVersion: apimanagement.azure.m.upbound.io/v1beta2
+    filename: apimanagement.azure.m.upbound.io/customdomain_v1beta2.json
+    kind: CustomDomain
+    name: customdomain_v1beta2
+  - apiVersion: apimanagement.azure.m.upbound.io/v1beta2
+    filename: apimanagement.azure.m.upbound.io/management_v1beta2.json
+    kind: Management
+    name: management_v1beta2
 apimanagement.azure.upbound.io:
   - apiVersion: apimanagement.azure.upbound.io/v1beta2
     filename: apimanagement.azure.upbound.io/api_v1beta2.json
@@ -1371,6 +1383,18 @@ apimanagement.azure.upbound.io:
     filename: apimanagement.azure.upbound.io/customdomain_v1beta1.json
     kind: CustomDomain
     name: customdomain_v1beta1
+  - apiVersion: apimanagement.azure.upbound.io/v1beta1
+    filename: apimanagement.azure.upbound.io/groupuser_v1beta1.json
+    kind: GroupUser
+    name: groupuser_v1beta1
+  - apiVersion: apimanagement.azure.upbound.io/v1beta2
+    filename: apimanagement.azure.upbound.io/customdomain_v1beta2.json
+    kind: CustomDomain
+    name: customdomain_v1beta2
+  - apiVersion: apimanagement.azure.upbound.io/v1beta3
+    filename: apimanagement.azure.upbound.io/management_v1beta3.json
+    kind: Management
+    name: management_v1beta3
 apisix.apache.org:
   - apiVersion: apisix.apache.org/v2
     filename: apisix.apache.org/apisixroute_v2.json
@@ -1514,6 +1538,10 @@ appconfiguration.azure.m.upbound.io:
     filename: appconfiguration.azure.m.upbound.io/configuration_v1beta1.json
     kind: Configuration
     name: configuration_v1beta1
+  - apiVersion: appconfiguration.azure.m.upbound.io/v1beta1
+    filename: appconfiguration.azure.m.upbound.io/key_v1beta1.json
+    kind: Key
+    name: key_v1beta1
 appconfiguration.azure.upbound.io:
   - apiVersion: appconfiguration.azure.upbound.io/v1beta1
     filename: appconfiguration.azure.upbound.io/configuration_v1beta1.json
@@ -1523,6 +1551,10 @@ appconfiguration.azure.upbound.io:
     filename: appconfiguration.azure.upbound.io/configuration_v1beta2.json
     kind: Configuration
     name: configuration_v1beta2
+  - apiVersion: appconfiguration.azure.upbound.io/v1beta1
+    filename: appconfiguration.azure.upbound.io/key_v1beta1.json
+    kind: Key
+    name: key_v1beta1
 appengine.cnrm.cloud.google.com:
   - apiVersion: appengine.cnrm.cloud.google.com/v1alpha1
     filename: appengine.cnrm.cloud.google.com/appenginestandardappversion_v1alpha1.json
@@ -2283,6 +2315,14 @@ authorization.azure.m.upbound.io:
     filename: authorization.azure.m.upbound.io/managementgrouppolicyexemption_v1beta1.json
     kind: ManagementGroupPolicyExemption
     name: managementgrouppolicyexemption_v1beta1
+  - apiVersion: authorization.azure.m.upbound.io/v1beta2
+    filename: authorization.azure.m.upbound.io/policysetdefinition_v1beta2.json
+    kind: PolicySetDefinition
+    name: policysetdefinition_v1beta2
+  - apiVersion: authorization.azure.m.upbound.io/v1beta1
+    filename: authorization.azure.m.upbound.io/managementgrouppolicysetdefinition_v1beta1.json
+    kind: ManagementGroupPolicySetDefinition
+    name: managementgrouppolicysetdefinition_v1beta1
 authorization.azure.upbound.io:
   - apiVersion: authorization.azure.upbound.io/v1beta1
     filename: authorization.azure.upbound.io/subscriptionpolicyassignment_v1beta1.json
@@ -2364,6 +2404,14 @@ authorization.azure.upbound.io:
     filename: authorization.azure.upbound.io/managementgrouppolicyexemption_v1beta1.json
     kind: ManagementGroupPolicyExemption
     name: managementgrouppolicyexemption_v1beta1
+  - apiVersion: authorization.azure.upbound.io/v1beta2
+    filename: authorization.azure.upbound.io/policysetdefinition_v1beta2.json
+    kind: PolicySetDefinition
+    name: policysetdefinition_v1beta2
+  - apiVersion: authorization.azure.upbound.io/v1beta1
+    filename: authorization.azure.upbound.io/managementgrouppolicysetdefinition_v1beta1.json
+    kind: ManagementGroupPolicySetDefinition
+    name: managementgrouppolicysetdefinition_v1beta1
 automation.azure.m.upbound.io:
   - apiVersion: automation.azure.m.upbound.io/v1beta1
     filename: automation.azure.m.upbound.io/runbook_v1beta1.json
@@ -2421,6 +2469,10 @@ automation.azure.m.upbound.io:
     filename: automation.azure.m.upbound.io/variablebool_v1beta1.json
     kind: VariableBool
     name: variablebool_v1beta1
+  - apiVersion: automation.azure.m.upbound.io/v1beta2
+    filename: automation.azure.m.upbound.io/account_v1beta2.json
+    kind: Account
+    name: account_v1beta2
 automation.azure.upbound.io:
   - apiVersion: automation.azure.upbound.io/v1beta1
     filename: automation.azure.upbound.io/runbook_v1beta1.json
@@ -2494,6 +2546,10 @@ automation.azure.upbound.io:
     filename: automation.azure.upbound.io/variablebool_v1beta1.json
     kind: VariableBool
     name: variablebool_v1beta1
+  - apiVersion: automation.azure.upbound.io/v1beta3
+    filename: automation.azure.upbound.io/account_v1beta3.json
+    kind: Account
+    name: account_v1beta3
 autoops.k8s.elastic.co:
   - apiVersion: autoops.k8s.elastic.co/v1alpha1
     filename: autoops.k8s.elastic.co/autoopsagentpolicy_v1alpha1.json
@@ -3034,6 +3090,18 @@ botservice.azure.m.upbound.io:
     filename: botservice.azure.m.upbound.io/botwebapp_v1beta1.json
     kind: BotWebApp
     name: botwebapp_v1beta1
+  - apiVersion: botservice.azure.m.upbound.io/v1beta2
+    filename: botservice.azure.m.upbound.io/botchannelmsteams_v1beta2.json
+    kind: BotChannelMSTeams
+    name: botchannelmsteams_v1beta2
+  - apiVersion: botservice.azure.m.upbound.io/v1beta2
+    filename: botservice.azure.m.upbound.io/botchannelsregistration_v1beta2.json
+    kind: BotChannelsRegistration
+    name: botchannelsregistration_v1beta2
+  - apiVersion: botservice.azure.m.upbound.io/v1beta2
+    filename: botservice.azure.m.upbound.io/botwebapp_v1beta2.json
+    kind: BotWebApp
+    name: botwebapp_v1beta2
 botservice.azure.upbound.io:
   - apiVersion: botservice.azure.upbound.io/v1beta1
     filename: botservice.azure.upbound.io/botchannelmsteams_v1beta1.json
@@ -3075,6 +3143,18 @@ botservice.azure.upbound.io:
     filename: botservice.azure.upbound.io/botwebapp_v1beta1.json
     kind: BotWebApp
     name: botwebapp_v1beta1
+  - apiVersion: botservice.azure.upbound.io/v1beta2
+    filename: botservice.azure.upbound.io/botchannelmsteams_v1beta2.json
+    kind: BotChannelMSTeams
+    name: botchannelmsteams_v1beta2
+  - apiVersion: botservice.azure.upbound.io/v1beta2
+    filename: botservice.azure.upbound.io/botchannelsregistration_v1beta2.json
+    kind: BotChannelsRegistration
+    name: botchannelsregistration_v1beta2
+  - apiVersion: botservice.azure.upbound.io/v1beta2
+    filename: botservice.azure.upbound.io/botwebapp_v1beta2.json
+    kind: BotWebApp
+    name: botwebapp_v1beta2
 bus.volcano.sh:
   - apiVersion: bus.volcano.sh/v1alpha1
     filename: bus.volcano.sh/command_v1alpha1.json
@@ -3178,6 +3258,10 @@ cache.azure.m.upbound.io:
     filename: cache.azure.m.upbound.io/rediscache_v1beta1.json
     kind: RedisCache
     name: rediscache_v1beta1
+  - apiVersion: cache.azure.m.upbound.io/v1beta1
+    filename: cache.azure.m.upbound.io/managedredisaccesspolicyassignment_v1beta1.json
+    kind: ManagedRedisAccessPolicyAssignment
+    name: managedredisaccesspolicyassignment_v1beta1
 cache.azure.upbound.io:
   - apiVersion: cache.azure.upbound.io/v1beta1
     filename: cache.azure.upbound.io/managedredis_v1beta1.json
@@ -3215,6 +3299,10 @@ cache.azure.upbound.io:
     filename: cache.azure.upbound.io/rediscache_v1beta1.json
     kind: RedisCache
     name: rediscache_v1beta1
+  - apiVersion: cache.azure.upbound.io/v1beta1
+    filename: cache.azure.upbound.io/managedredisaccesspolicyassignment_v1beta1.json
+    kind: ManagedRedisAccessPolicyAssignment
+    name: managedredisaccesspolicyassignment_v1beta1
 capi.weave.works:
   - apiVersion: capi.weave.works/v1alpha1
     filename: capi.weave.works/clusterbootstrapconfig_v1alpha1.json
@@ -3417,6 +3505,14 @@ cdn.azure.m.upbound.io:
     filename: cdn.azure.m.upbound.io/frontdoorroute_v1beta1.json
     kind: FrontdoorRoute
     name: frontdoorroute_v1beta1
+  - apiVersion: cdn.azure.m.upbound.io/v1beta2
+    filename: cdn.azure.m.upbound.io/frontdoorcustomdomain_v1beta2.json
+    kind: FrontdoorCustomDomain
+    name: frontdoorcustomdomain_v1beta2
+  - apiVersion: cdn.azure.m.upbound.io/v1beta2
+    filename: cdn.azure.m.upbound.io/frontdoorrule_v1beta2.json
+    kind: FrontdoorRule
+    name: frontdoorrule_v1beta2
 cdn.azure.upbound.io:
   - apiVersion: cdn.azure.upbound.io/v1beta1
     filename: cdn.azure.upbound.io/frontdoorendpoint_v1beta1.json
@@ -3502,6 +3598,14 @@ cdn.azure.upbound.io:
     filename: cdn.azure.upbound.io/frontdoorroute_v1beta1.json
     kind: FrontdoorRoute
     name: frontdoorroute_v1beta1
+  - apiVersion: cdn.azure.upbound.io/v1beta3
+    filename: cdn.azure.upbound.io/frontdoorrule_v1beta3.json
+    kind: FrontdoorRule
+    name: frontdoorrule_v1beta3
+  - apiVersion: cdn.azure.upbound.io/v1beta3
+    filename: cdn.azure.upbound.io/frontdoorcustomdomain_v1beta3.json
+    kind: FrontdoorCustomDomain
+    name: frontdoorcustomdomain_v1beta3
 ceph.rook.io:
   - apiVersion: ceph.rook.io/v1
     filename: ceph.rook.io/cephbucketnotification_v1.json
@@ -4464,6 +4568,34 @@ cognitiveservices.azure.m.upbound.io:
     filename: cognitiveservices.azure.m.upbound.io/aiservices_v1beta1.json
     kind: AIServices
     name: aiservices_v1beta1
+  - apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
+    filename: cognitiveservices.azure.m.upbound.io/accountconnectionapikey_v1beta1.json
+    kind: AccountConnectionAPIKey
+    name: accountconnectionapikey_v1beta1
+  - apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
+    filename: cognitiveservices.azure.m.upbound.io/accountconnectionentraid_v1beta1.json
+    kind: AccountConnectionEntraID
+    name: accountconnectionentraid_v1beta1
+  - apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
+    filename: cognitiveservices.azure.m.upbound.io/accountconnectionaccountmanagedidentity_v1beta1.json
+    kind: AccountConnectionAccountManagedIdentity
+    name: accountconnectionaccountmanagedidentity_v1beta1
+  - apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
+    filename: cognitiveservices.azure.m.upbound.io/accountconnectioncustomkeys_v1beta1.json
+    kind: AccountConnectionCustomKeys
+    name: accountconnectioncustomkeys_v1beta1
+  - apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
+    filename: cognitiveservices.azure.m.upbound.io/accountproject_v1beta1.json
+    kind: AccountProject
+    name: accountproject_v1beta1
+  - apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
+    filename: cognitiveservices.azure.m.upbound.io/accountconnectionaccountkey_v1beta1.json
+    kind: AccountConnectionAccountKey
+    name: accountconnectionaccountkey_v1beta1
+  - apiVersion: cognitiveservices.azure.m.upbound.io/v1beta1
+    filename: cognitiveservices.azure.m.upbound.io/accountcustomermanagedkey_v1beta1.json
+    kind: AccountCustomerManagedKey
+    name: accountcustomermanagedkey_v1beta1
 cognitiveservices.azure.upbound.io:
   - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
     filename: cognitiveservices.azure.upbound.io/deployment_v1beta1.json
@@ -4493,6 +4625,34 @@ cognitiveservices.azure.upbound.io:
     filename: cognitiveservices.azure.upbound.io/aiservices_v1beta1.json
     kind: AIServices
     name: aiservices_v1beta1
+  - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
+    filename: cognitiveservices.azure.upbound.io/accountconnectionapikey_v1beta1.json
+    kind: AccountConnectionAPIKey
+    name: accountconnectionapikey_v1beta1
+  - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
+    filename: cognitiveservices.azure.upbound.io/accountconnectionentraid_v1beta1.json
+    kind: AccountConnectionEntraID
+    name: accountconnectionentraid_v1beta1
+  - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
+    filename: cognitiveservices.azure.upbound.io/accountconnectionaccountmanagedidentity_v1beta1.json
+    kind: AccountConnectionAccountManagedIdentity
+    name: accountconnectionaccountmanagedidentity_v1beta1
+  - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
+    filename: cognitiveservices.azure.upbound.io/accountconnectioncustomkeys_v1beta1.json
+    kind: AccountConnectionCustomKeys
+    name: accountconnectioncustomkeys_v1beta1
+  - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
+    filename: cognitiveservices.azure.upbound.io/accountproject_v1beta1.json
+    kind: AccountProject
+    name: accountproject_v1beta1
+  - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
+    filename: cognitiveservices.azure.upbound.io/accountconnectionaccountkey_v1beta1.json
+    kind: AccountConnectionAccountKey
+    name: accountconnectionaccountkey_v1beta1
+  - apiVersion: cognitiveservices.azure.upbound.io/v1beta1
+    filename: cognitiveservices.azure.upbound.io/accountcustomermanagedkey_v1beta1.json
+    kind: AccountCustomerManagedKey
+    name: accountcustomermanagedkey_v1beta1
 cognitoidentityprovider.services.k8s.aws:
   - apiVersion: cognitoidentityprovider.services.k8s.aws/v1alpha1
     filename: cognitoidentityprovider.services.k8s.aws/userpool_v1alpha1.json
@@ -4508,11 +4668,19 @@ communication.azure.m.upbound.io:
     filename: communication.azure.m.upbound.io/service_v1beta1.json
     kind: Service
     name: service_v1beta1
+  - apiVersion: communication.azure.m.upbound.io/v1beta2
+    filename: communication.azure.m.upbound.io/service_v1beta2.json
+    kind: Service
+    name: service_v1beta2
 communication.azure.upbound.io:
   - apiVersion: communication.azure.upbound.io/v1beta1
     filename: communication.azure.upbound.io/service_v1beta1.json
     kind: Service
     name: service_v1beta1
+  - apiVersion: communication.azure.upbound.io/v1beta2
+    filename: communication.azure.upbound.io/service_v1beta2.json
+    kind: Service
+    name: service_v1beta2
 composer.cnrm.cloud.google.com:
   - apiVersion: composer.cnrm.cloud.google.com/v1alpha1
     filename: composer.cnrm.cloud.google.com/composerenvironment_v1alpha1.json
@@ -4692,6 +4860,30 @@ compute.azure.m.upbound.io:
     filename: compute.azure.m.upbound.io/diskaccess_v1beta1.json
     kind: DiskAccess
     name: diskaccess_v1beta1
+  - apiVersion: compute.azure.m.upbound.io/v1beta2
+    filename: compute.azure.m.upbound.io/orchestratedvirtualmachinescaleset_v1beta2.json
+    kind: OrchestratedVirtualMachineScaleSet
+    name: orchestratedvirtualmachinescaleset_v1beta2
+  - apiVersion: compute.azure.m.upbound.io/v1beta2
+    filename: compute.azure.m.upbound.io/linuxvirtualmachinescaleset_v1beta2.json
+    kind: LinuxVirtualMachineScaleSet
+    name: linuxvirtualmachinescaleset_v1beta2
+  - apiVersion: compute.azure.m.upbound.io/v1beta2
+    filename: compute.azure.m.upbound.io/windowsvirtualmachinescaleset_v1beta2.json
+    kind: WindowsVirtualMachineScaleSet
+    name: windowsvirtualmachinescaleset_v1beta2
+  - apiVersion: compute.azure.m.upbound.io/v1beta2
+    filename: compute.azure.m.upbound.io/linuxvirtualmachine_v1beta2.json
+    kind: LinuxVirtualMachine
+    name: linuxvirtualmachine_v1beta2
+  - apiVersion: compute.azure.m.upbound.io/v1beta2
+    filename: compute.azure.m.upbound.io/windowsvirtualmachine_v1beta2.json
+    kind: WindowsVirtualMachine
+    name: windowsvirtualmachine_v1beta2
+  - apiVersion: compute.azure.m.upbound.io/v1beta2
+    filename: compute.azure.m.upbound.io/diskencryptionset_v1beta2.json
+    kind: DiskEncryptionSet
+    name: diskencryptionset_v1beta2
 compute.azure.upbound.io:
   - apiVersion: compute.azure.upbound.io/v1beta2
     filename: compute.azure.upbound.io/windowsvirtualmachine_v1beta2.json
@@ -4853,6 +5045,30 @@ compute.azure.upbound.io:
     filename: compute.azure.upbound.io/manageddisk_v1beta2.json
     kind: ManagedDisk
     name: manageddisk_v1beta2
+  - apiVersion: compute.azure.upbound.io/v1beta3
+    filename: compute.azure.upbound.io/linuxvirtualmachine_v1beta3.json
+    kind: LinuxVirtualMachine
+    name: linuxvirtualmachine_v1beta3
+  - apiVersion: compute.azure.upbound.io/v1beta3
+    filename: compute.azure.upbound.io/diskencryptionset_v1beta3.json
+    kind: DiskEncryptionSet
+    name: diskencryptionset_v1beta3
+  - apiVersion: compute.azure.upbound.io/v1beta3
+    filename: compute.azure.upbound.io/orchestratedvirtualmachinescaleset_v1beta3.json
+    kind: OrchestratedVirtualMachineScaleSet
+    name: orchestratedvirtualmachinescaleset_v1beta3
+  - apiVersion: compute.azure.upbound.io/v1beta3
+    filename: compute.azure.upbound.io/windowsvirtualmachine_v1beta3.json
+    kind: WindowsVirtualMachine
+    name: windowsvirtualmachine_v1beta3
+  - apiVersion: compute.azure.upbound.io/v1beta3
+    filename: compute.azure.upbound.io/linuxvirtualmachinescaleset_v1beta3.json
+    kind: LinuxVirtualMachineScaleSet
+    name: linuxvirtualmachinescaleset_v1beta3
+  - apiVersion: compute.azure.upbound.io/v1beta3
+    filename: compute.azure.upbound.io/windowsvirtualmachinescaleset_v1beta3.json
+    kind: WindowsVirtualMachineScaleSet
+    name: windowsvirtualmachinescaleset_v1beta3
 compute.cnrm.cloud.google.com:
   - apiVersion: compute.cnrm.cloud.google.com/v1beta1
     filename: compute.cnrm.cloud.google.com/computetargetvpngateway_v1beta1.json
@@ -5389,6 +5605,14 @@ containerapp.azure.m.upbound.io:
     filename: containerapp.azure.m.upbound.io/customdomain_v1beta1.json
     kind: CustomDomain
     name: customdomain_v1beta1
+  - apiVersion: containerapp.azure.m.upbound.io/v1beta2
+    filename: containerapp.azure.m.upbound.io/containerjob_v1beta2.json
+    kind: ContainerJob
+    name: containerjob_v1beta2
+  - apiVersion: containerapp.azure.m.upbound.io/v1beta2
+    filename: containerapp.azure.m.upbound.io/containerapp_v1beta2.json
+    kind: ContainerApp
+    name: containerapp_v1beta2
 containerapp.azure.upbound.io:
   - apiVersion: containerapp.azure.upbound.io/v1beta1
     filename: containerapp.azure.upbound.io/environmentcustomdomain_v1beta1.json
@@ -5426,6 +5650,14 @@ containerapp.azure.upbound.io:
     filename: containerapp.azure.upbound.io/customdomain_v1beta1.json
     kind: CustomDomain
     name: customdomain_v1beta1
+  - apiVersion: containerapp.azure.upbound.io/v1beta3
+    filename: containerapp.azure.upbound.io/containerapp_v1beta3.json
+    kind: ContainerApp
+    name: containerapp_v1beta3
+  - apiVersion: containerapp.azure.upbound.io/v1beta2
+    filename: containerapp.azure.upbound.io/containerjob_v1beta2.json
+    kind: ContainerJob
+    name: containerjob_v1beta2
 containerattached.cnrm.cloud.google.com:
   - apiVersion: containerattached.cnrm.cloud.google.com/v1beta1
     filename: containerattached.cnrm.cloud.google.com/containerattachedcluster_v1beta1.json
@@ -5482,6 +5714,14 @@ containerregistry.azure.m.upbound.io:
     filename: containerregistry.azure.m.upbound.io/scopemap_v1beta1.json
     kind: ScopeMap
     name: scopemap_v1beta1
+  - apiVersion: containerregistry.azure.m.upbound.io/v1beta2
+    filename: containerregistry.azure.m.upbound.io/registry_v1beta2.json
+    kind: Registry
+    name: registry_v1beta2
+  - apiVersion: containerregistry.azure.m.upbound.io/v1beta1
+    filename: containerregistry.azure.m.upbound.io/cacherule_v1beta1.json
+    kind: CacheRule
+    name: cacherule_v1beta1
 containerregistry.azure.upbound.io:
   - apiVersion: containerregistry.azure.upbound.io/v1beta1
     filename: containerregistry.azure.upbound.io/webhook_v1beta1.json
@@ -5523,6 +5763,14 @@ containerregistry.azure.upbound.io:
     filename: containerregistry.azure.upbound.io/scopemap_v1beta1.json
     kind: ScopeMap
     name: scopemap_v1beta1
+  - apiVersion: containerregistry.azure.upbound.io/v1beta1
+    filename: containerregistry.azure.upbound.io/cacherule_v1beta1.json
+    kind: CacheRule
+    name: cacherule_v1beta1
+  - apiVersion: containerregistry.azure.upbound.io/v1beta3
+    filename: containerregistry.azure.upbound.io/registry_v1beta3.json
+    kind: Registry
+    name: registry_v1beta3
 containerservice.azure.com:
   - apiVersion: containerservice.azure.com/v1api20230201
     filename: containerservice.azure.com/managedclustersagentpool_v1api20230201.json
@@ -5617,6 +5865,14 @@ containerservice.azure.m.upbound.io:
     filename: containerservice.azure.m.upbound.io/kubernetesclusterextension_v1beta1.json
     kind: KubernetesClusterExtension
     name: kubernetesclusterextension_v1beta1
+  - apiVersion: containerservice.azure.m.upbound.io/v1beta2
+    filename: containerservice.azure.m.upbound.io/kubernetesclusternodepool_v1beta2.json
+    kind: KubernetesClusterNodePool
+    name: kubernetesclusternodepool_v1beta2
+  - apiVersion: containerservice.azure.m.upbound.io/v1beta2
+    filename: containerservice.azure.m.upbound.io/kubernetescluster_v1beta2.json
+    kind: KubernetesCluster
+    name: kubernetescluster_v1beta2
 containerservice.azure.upbound.io:
   - apiVersion: containerservice.azure.upbound.io/v1beta1
     filename: containerservice.azure.upbound.io/kubernetescluster_v1beta1.json
@@ -5646,6 +5902,14 @@ containerservice.azure.upbound.io:
     filename: containerservice.azure.upbound.io/kubernetesclusternodepool_v1beta2.json
     kind: KubernetesClusterNodePool
     name: kubernetesclusternodepool_v1beta2
+  - apiVersion: containerservice.azure.upbound.io/v1beta3
+    filename: containerservice.azure.upbound.io/kubernetescluster_v1beta3.json
+    kind: KubernetesCluster
+    name: kubernetescluster_v1beta3
+  - apiVersion: containerservice.azure.upbound.io/v1beta3
+    filename: containerservice.azure.upbound.io/kubernetesclusternodepool_v1beta3.json
+    kind: KubernetesClusterNodePool
+    name: kubernetesclusternodepool_v1beta3
 controlplane.cluster.x-k8s.io:
   - apiVersion: controlplane.cluster.x-k8s.io/v1beta2
     filename: controlplane.cluster.x-k8s.io/awsmanagedcontrolplane_v1beta2.json
@@ -5868,6 +6132,10 @@ cosmosdb.azure.m.upbound.io:
     filename: cosmosdb.azure.m.upbound.io/cassandracluster_v1beta1.json
     kind: CassandraCluster
     name: cassandracluster_v1beta1
+  - apiVersion: cosmosdb.azure.m.upbound.io/v1beta2
+    filename: cosmosdb.azure.m.upbound.io/account_v1beta2.json
+    kind: Account
+    name: account_v1beta2
 cosmosdb.azure.upbound.io:
   - apiVersion: cosmosdb.azure.upbound.io/v1beta2
     filename: cosmosdb.azure.upbound.io/gremlingraph_v1beta2.json
@@ -5997,6 +6265,10 @@ cosmosdb.azure.upbound.io:
     filename: cosmosdb.azure.upbound.io/cassandracluster_v1beta1.json
     kind: CassandraCluster
     name: cassandracluster_v1beta1
+  - apiVersion: cosmosdb.azure.upbound.io/v1beta3
+    filename: cosmosdb.azure.upbound.io/account_v1beta3.json
+    kind: Account
+    name: account_v1beta3
 costmanagement.azure.m.upbound.io:
   - apiVersion: costmanagement.azure.m.upbound.io/v1beta1
     filename: costmanagement.azure.m.upbound.io/subscriptioncostmanagementexport_v1beta1.json
@@ -6480,6 +6752,18 @@ datafactory.azure.m.upbound.io:
     filename: datafactory.azure.m.upbound.io/linkedservicesynapse_v1beta1.json
     kind: LinkedServiceSynapse
     name: linkedservicesynapse_v1beta1
+  - apiVersion: datafactory.azure.m.upbound.io/v1beta2
+    filename: datafactory.azure.m.upbound.io/pipeline_v1beta2.json
+    kind: Pipeline
+    name: pipeline_v1beta2
+  - apiVersion: datafactory.azure.m.upbound.io/v1beta2
+    filename: datafactory.azure.m.upbound.io/linkedserviceazureblobstorage_v1beta2.json
+    kind: LinkedServiceAzureBlobStorage
+    name: linkedserviceazureblobstorage_v1beta2
+  - apiVersion: datafactory.azure.m.upbound.io/v1beta2
+    filename: datafactory.azure.m.upbound.io/linkedserviceazuredatabricks_v1beta2.json
+    kind: LinkedServiceAzureDatabricks
+    name: linkedserviceazuredatabricks_v1beta2
 datafactory.azure.upbound.io:
   - apiVersion: datafactory.azure.upbound.io/v1beta1
     filename: datafactory.azure.upbound.io/triggerblobevent_v1beta1.json
@@ -6737,6 +7021,18 @@ datafactory.azure.upbound.io:
     filename: datafactory.azure.upbound.io/linkedservicesynapse_v1beta1.json
     kind: LinkedServiceSynapse
     name: linkedservicesynapse_v1beta1
+  - apiVersion: datafactory.azure.upbound.io/v1beta2
+    filename: datafactory.azure.upbound.io/pipeline_v1beta2.json
+    kind: Pipeline
+    name: pipeline_v1beta2
+  - apiVersion: datafactory.azure.upbound.io/v1beta3
+    filename: datafactory.azure.upbound.io/linkedserviceazuredatabricks_v1beta3.json
+    kind: LinkedServiceAzureDatabricks
+    name: linkedserviceazuredatabricks_v1beta3
+  - apiVersion: datafactory.azure.upbound.io/v1beta3
+    filename: datafactory.azure.upbound.io/linkedserviceazureblobstorage_v1beta3.json
+    kind: LinkedServiceAzureBlobStorage
+    name: linkedserviceazureblobstorage_v1beta3
 dataflow.cnrm.cloud.google.com:
   - apiVersion: dataflow.cnrm.cloud.google.com/v1beta1
     filename: dataflow.cnrm.cloud.google.com/dataflowflextemplatejob_v1beta1.json
@@ -6861,6 +7157,14 @@ dataprotection.azure.m.upbound.io:
     filename: dataprotection.azure.m.upbound.io/backupinstancepostgresqlflexibleserver_v1beta1.json
     kind: BackupInstancePostgreSQLFlexibleServer
     name: backupinstancepostgresqlflexibleserver_v1beta1
+  - apiVersion: dataprotection.azure.m.upbound.io/v1beta1
+    filename: dataprotection.azure.m.upbound.io/backuppolicydatalakestorage_v1beta1.json
+    kind: BackupPolicyDataLakeStorage
+    name: backuppolicydatalakestorage_v1beta1
+  - apiVersion: dataprotection.azure.m.upbound.io/v1beta1
+    filename: dataprotection.azure.m.upbound.io/backupinstancedatalakestorage_v1beta1.json
+    kind: BackupInstanceDataLakeStorage
+    name: backupinstancedatalakestorage_v1beta1
 dataprotection.azure.upbound.io:
   - apiVersion: dataprotection.azure.upbound.io/v1beta1
     filename: dataprotection.azure.upbound.io/backuppolicypostgresql_v1beta1.json
@@ -6922,6 +7226,14 @@ dataprotection.azure.upbound.io:
     filename: dataprotection.azure.upbound.io/backuppolicydisk_v1beta2.json
     kind: BackupPolicyDisk
     name: backuppolicydisk_v1beta2
+  - apiVersion: dataprotection.azure.upbound.io/v1beta1
+    filename: dataprotection.azure.upbound.io/backuppolicydatalakestorage_v1beta1.json
+    kind: BackupPolicyDataLakeStorage
+    name: backuppolicydatalakestorage_v1beta1
+  - apiVersion: dataprotection.azure.upbound.io/v1beta1
+    filename: dataprotection.azure.upbound.io/backupinstancedatalakestorage_v1beta1.json
+    kind: BackupInstanceDataLakeStorage
+    name: backupinstancedatalakestorage_v1beta1
 datashare.azure.m.upbound.io:
   - apiVersion: datashare.azure.m.upbound.io/v1beta1
     filename: datashare.azure.m.upbound.io/datasetdatalakegen2_v1beta1.json
@@ -7123,6 +7435,14 @@ dbformysql.azure.m.upbound.io:
     filename: dbformysql.azure.m.upbound.io/flexibledatabase_v1beta1.json
     kind: FlexibleDatabase
     name: flexibledatabase_v1beta1
+  - apiVersion: dbformysql.azure.m.upbound.io/v1beta2
+    filename: dbformysql.azure.m.upbound.io/flexibleserver_v1beta2.json
+    kind: FlexibleServer
+    name: flexibleserver_v1beta2
+  - apiVersion: dbformysql.azure.m.upbound.io/v1beta1
+    filename: dbformysql.azure.m.upbound.io/flexibleserveractivedirectoryadministrator_v1beta1.json
+    kind: FlexibleServerActiveDirectoryAdministrator
+    name: flexibleserveractivedirectoryadministrator_v1beta1
 dbformysql.azure.upbound.io:
   - apiVersion: dbformysql.azure.upbound.io/v1beta1
     filename: dbformysql.azure.upbound.io/flexibleserverconfiguration_v1beta1.json
@@ -7144,6 +7464,14 @@ dbformysql.azure.upbound.io:
     filename: dbformysql.azure.upbound.io/flexibledatabase_v1beta1.json
     kind: FlexibleDatabase
     name: flexibledatabase_v1beta1
+  - apiVersion: dbformysql.azure.upbound.io/v1beta3
+    filename: dbformysql.azure.upbound.io/flexibleserver_v1beta3.json
+    kind: FlexibleServer
+    name: flexibleserver_v1beta3
+  - apiVersion: dbformysql.azure.upbound.io/v1beta1
+    filename: dbformysql.azure.upbound.io/flexibleserveractivedirectoryadministrator_v1beta1.json
+    kind: FlexibleServerActiveDirectoryAdministrator
+    name: flexibleserveractivedirectoryadministrator_v1beta1
 dbforpostgresql.azure.com:
   - apiVersion: dbforpostgresql.azure.com/v1api20240801
     filename: dbforpostgresql.azure.com/flexibleserversbackup_v1api20240801.json
@@ -7410,6 +7738,24 @@ desktopvirtualization.azure.upbound.io:
     filename: desktopvirtualization.azure.upbound.io/virtualdesktophostpoolregistrationinfo_v1beta1.json
     kind: VirtualDesktopHostPoolRegistrationInfo
     name: virtualdesktophostpoolregistrationinfo_v1beta1
+devcenter.azure.m.upbound.io:
+  - apiVersion: devcenter.azure.m.upbound.io/v1beta1
+    filename: devcenter.azure.m.upbound.io/project_v1beta1.json
+    kind: Project
+    name: project_v1beta1
+  - apiVersion: devcenter.azure.m.upbound.io/v1beta1
+    filename: devcenter.azure.m.upbound.io/center_v1beta1.json
+    kind: Center
+    name: center_v1beta1
+devcenter.azure.upbound.io:
+  - apiVersion: devcenter.azure.upbound.io/v1beta1
+    filename: devcenter.azure.upbound.io/project_v1beta1.json
+    kind: Project
+    name: project_v1beta1
+  - apiVersion: devcenter.azure.upbound.io/v1beta1
+    filename: devcenter.azure.upbound.io/center_v1beta1.json
+    kind: Center
+    name: center_v1beta1
 devices.azure.com:
   - apiVersion: devices.azure.com/v1api20210702
     filename: devices.azure.com/iothub_v1api20210702.json
@@ -7563,6 +7909,16 @@ deviceupdate.azure.upbound.io:
     filename: deviceupdate.azure.upbound.io/iothubdeviceupdateaccount_v1beta1.json
     kind: IOTHubDeviceUpdateAccount
     name: iothubdeviceupdateaccount_v1beta1
+devopsinfrastructure.azure.m.upbound.io:
+  - apiVersion: devopsinfrastructure.azure.m.upbound.io/v1beta1
+    filename: devopsinfrastructure.azure.m.upbound.io/manageddevopspool_v1beta1.json
+    kind: ManagedDevopsPool
+    name: manageddevopspool_v1beta1
+devopsinfrastructure.azure.upbound.io:
+  - apiVersion: devopsinfrastructure.azure.upbound.io/v1beta1
+    filename: devopsinfrastructure.azure.upbound.io/manageddevopspool_v1beta1.json
+    kind: ManagedDevopsPool
+    name: manageddevopspool_v1beta1
 devtestlab.azure.m.upbound.io:
   - apiVersion: devtestlab.azure.m.upbound.io/v1beta1
     filename: devtestlab.azure.m.upbound.io/linuxvirtualmachine_v1beta1.json
@@ -9625,6 +9981,18 @@ eventgrid.azure.m.upbound.io:
     filename: eventgrid.azure.m.upbound.io/domain_v1beta1.json
     kind: Domain
     name: domain_v1beta1
+  - apiVersion: eventgrid.azure.m.upbound.io/v1beta2
+    filename: eventgrid.azure.m.upbound.io/systemtopiceventsubscription_v1beta2.json
+    kind: SystemTopicEventSubscription
+    name: systemtopiceventsubscription_v1beta2
+  - apiVersion: eventgrid.azure.m.upbound.io/v1beta2
+    filename: eventgrid.azure.m.upbound.io/systemtopic_v1beta2.json
+    kind: SystemTopic
+    name: systemtopic_v1beta2
+  - apiVersion: eventgrid.azure.m.upbound.io/v1beta2
+    filename: eventgrid.azure.m.upbound.io/eventsubscription_v1beta2.json
+    kind: EventSubscription
+    name: eventsubscription_v1beta2
 eventgrid.azure.upbound.io:
   - apiVersion: eventgrid.azure.upbound.io/v1beta2
     filename: eventgrid.azure.upbound.io/domain_v1beta2.json
@@ -9674,6 +10042,18 @@ eventgrid.azure.upbound.io:
     filename: eventgrid.azure.upbound.io/domain_v1beta1.json
     kind: Domain
     name: domain_v1beta1
+  - apiVersion: eventgrid.azure.upbound.io/v1beta2
+    filename: eventgrid.azure.upbound.io/systemtopiceventsubscription_v1beta2.json
+    kind: SystemTopicEventSubscription
+    name: systemtopiceventsubscription_v1beta2
+  - apiVersion: eventgrid.azure.upbound.io/v1beta3
+    filename: eventgrid.azure.upbound.io/systemtopic_v1beta3.json
+    kind: SystemTopic
+    name: systemtopic_v1beta3
+  - apiVersion: eventgrid.azure.upbound.io/v1beta3
+    filename: eventgrid.azure.upbound.io/eventsubscription_v1beta3.json
+    kind: EventSubscription
+    name: eventsubscription_v1beta3
 eventhub.azure.com:
   - apiVersion: eventhub.azure.com/v1api20240101
     filename: eventhub.azure.com/namespacesauthorizationrule_v1api20240101.json
@@ -9744,6 +10124,14 @@ eventhub.azure.m.upbound.io:
     filename: eventhub.azure.m.upbound.io/authorizationrule_v1beta1.json
     kind: AuthorizationRule
     name: authorizationrule_v1beta1
+  - apiVersion: eventhub.azure.m.upbound.io/v1beta1
+    filename: eventhub.azure.m.upbound.io/cluster_v1beta1.json
+    kind: Cluster
+    name: cluster_v1beta1
+  - apiVersion: eventhub.azure.m.upbound.io/v1beta2
+    filename: eventhub.azure.m.upbound.io/eventhub_v1beta2.json
+    kind: EventHub
+    name: eventhub_v1beta2
 eventhub.azure.upbound.io:
   - apiVersion: eventhub.azure.upbound.io/v1beta1
     filename: eventhub.azure.upbound.io/eventhubnamespace_v1beta1.json
@@ -9781,6 +10169,14 @@ eventhub.azure.upbound.io:
     filename: eventhub.azure.upbound.io/authorizationrule_v1beta1.json
     kind: AuthorizationRule
     name: authorizationrule_v1beta1
+  - apiVersion: eventhub.azure.upbound.io/v1beta3
+    filename: eventhub.azure.upbound.io/eventhub_v1beta3.json
+    kind: EventHub
+    name: eventhub_v1beta3
+  - apiVersion: eventhub.azure.upbound.io/v1beta1
+    filename: eventhub.azure.upbound.io/cluster_v1beta1.json
+    kind: Cluster
+    name: cluster_v1beta1
 eventing.keda.sh:
   - apiVersion: eventing.keda.sh/v1alpha1
     filename: eventing.keda.sh/cloudeventsource_v1alpha1.json
@@ -9923,6 +10319,16 @@ externaldns.nginx.org:
     filename: externaldns.nginx.org/dnsendpoint_v1.json
     kind: DNSEndpoint
     name: dnsendpoint_v1
+fabric.azure.m.upbound.io:
+  - apiVersion: fabric.azure.m.upbound.io/v1beta1
+    filename: fabric.azure.m.upbound.io/capacity_v1beta1.json
+    kind: Capacity
+    name: capacity_v1beta1
+fabric.azure.upbound.io:
+  - apiVersion: fabric.azure.upbound.io/v1beta1
+    filename: fabric.azure.upbound.io/capacity_v1beta1.json
+    kind: Capacity
+    name: capacity_v1beta1
 filestore.cnrm.cloud.google.com:
   - apiVersion: filestore.cnrm.cloud.google.com/v1alpha1
     filename: filestore.cnrm.cloud.google.com/filestoresnapshot_v1alpha1.json
@@ -10983,6 +11389,26 @@ hdinsight.azure.m.upbound.io:
     filename: hdinsight.azure.m.upbound.io/hbasecluster_v1beta1.json
     kind: HBaseCluster
     name: hbasecluster_v1beta1
+  - apiVersion: hdinsight.azure.m.upbound.io/v1beta2
+    filename: hdinsight.azure.m.upbound.io/hbasecluster_v1beta2.json
+    kind: HBaseCluster
+    name: hbasecluster_v1beta2
+  - apiVersion: hdinsight.azure.m.upbound.io/v1beta2
+    filename: hdinsight.azure.m.upbound.io/hadoopcluster_v1beta2.json
+    kind: HadoopCluster
+    name: hadoopcluster_v1beta2
+  - apiVersion: hdinsight.azure.m.upbound.io/v1beta2
+    filename: hdinsight.azure.m.upbound.io/sparkcluster_v1beta2.json
+    kind: SparkCluster
+    name: sparkcluster_v1beta2
+  - apiVersion: hdinsight.azure.m.upbound.io/v1beta2
+    filename: hdinsight.azure.m.upbound.io/kafkacluster_v1beta2.json
+    kind: KafkaCluster
+    name: kafkacluster_v1beta2
+  - apiVersion: hdinsight.azure.m.upbound.io/v1beta2
+    filename: hdinsight.azure.m.upbound.io/interactivequerycluster_v1beta2.json
+    kind: InteractiveQueryCluster
+    name: interactivequerycluster_v1beta2
 hdinsight.azure.upbound.io:
   - apiVersion: hdinsight.azure.upbound.io/v1beta1
     filename: hdinsight.azure.upbound.io/kafkacluster_v1beta1.json
@@ -11024,6 +11450,26 @@ hdinsight.azure.upbound.io:
     filename: hdinsight.azure.upbound.io/hbasecluster_v1beta2.json
     kind: HBaseCluster
     name: hbasecluster_v1beta2
+  - apiVersion: hdinsight.azure.upbound.io/v1beta3
+    filename: hdinsight.azure.upbound.io/hbasecluster_v1beta3.json
+    kind: HBaseCluster
+    name: hbasecluster_v1beta3
+  - apiVersion: hdinsight.azure.upbound.io/v1beta3
+    filename: hdinsight.azure.upbound.io/interactivequerycluster_v1beta3.json
+    kind: InteractiveQueryCluster
+    name: interactivequerycluster_v1beta3
+  - apiVersion: hdinsight.azure.upbound.io/v1beta3
+    filename: hdinsight.azure.upbound.io/kafkacluster_v1beta3.json
+    kind: KafkaCluster
+    name: kafkacluster_v1beta3
+  - apiVersion: hdinsight.azure.upbound.io/v1beta3
+    filename: hdinsight.azure.upbound.io/sparkcluster_v1beta3.json
+    kind: SparkCluster
+    name: sparkcluster_v1beta3
+  - apiVersion: hdinsight.azure.upbound.io/v1beta3
+    filename: hdinsight.azure.upbound.io/hadoopcluster_v1beta3.json
+    kind: HadoopCluster
+    name: hadoopcluster_v1beta3
 healthbot.azure.m.upbound.io:
   - apiVersion: healthbot.azure.m.upbound.io/v1beta1
     filename: healthbot.azure.m.upbound.io/healthbot_v1beta1.json
@@ -12529,6 +12975,14 @@ insights.azure.m.upbound.io:
     filename: insights.azure.m.upbound.io/monitorprivatelinkscopedservice_v1beta1.json
     kind: MonitorPrivateLinkScopedService
     name: monitorprivatelinkscopedservice_v1beta1
+  - apiVersion: insights.azure.m.upbound.io/v1beta2
+    filename: insights.azure.m.upbound.io/monitordiagnosticsetting_v1beta2.json
+    kind: MonitorDiagnosticSetting
+    name: monitordiagnosticsetting_v1beta2
+  - apiVersion: insights.azure.m.upbound.io/v1beta2
+    filename: insights.azure.m.upbound.io/applicationinsights_v1beta2.json
+    kind: ApplicationInsights
+    name: applicationinsights_v1beta2
 insights.azure.upbound.io:
   - apiVersion: insights.azure.upbound.io/v1beta1
     filename: insights.azure.upbound.io/applicationinsightssmartdetectionrule_v1beta1.json
@@ -12662,6 +13116,14 @@ insights.azure.upbound.io:
     filename: insights.azure.upbound.io/monitorprivatelinkscopedservice_v1beta1.json
     kind: MonitorPrivateLinkScopedService
     name: monitorprivatelinkscopedservice_v1beta1
+  - apiVersion: insights.azure.upbound.io/v1beta2
+    filename: insights.azure.upbound.io/applicationinsights_v1beta2.json
+    kind: ApplicationInsights
+    name: applicationinsights_v1beta2
+  - apiVersion: insights.azure.upbound.io/v1beta3
+    filename: insights.azure.upbound.io/monitordiagnosticsetting_v1beta3.json
+    kind: MonitorDiagnosticSetting
+    name: monitordiagnosticsetting_v1beta3
 instancetype.kubevirt.io:
   - apiVersion: instancetype.kubevirt.io/v1alpha2
     filename: instancetype.kubevirt.io/virtualmachineclusterpreference_v1alpha2.json
@@ -13337,6 +13799,30 @@ keyvault.azure.m.upbound.io:
     filename: keyvault.azure.m.upbound.io/managedstorageaccount_v1beta1.json
     kind: ManagedStorageAccount
     name: managedstorageaccount_v1beta1
+  - apiVersion: keyvault.azure.m.upbound.io/v1beta2
+    filename: keyvault.azure.m.upbound.io/vault_v1beta2.json
+    kind: Vault
+    name: vault_v1beta2
+  - apiVersion: keyvault.azure.m.upbound.io/v1beta2
+    filename: keyvault.azure.m.upbound.io/certificatecontacts_v1beta2.json
+    kind: CertificateContacts
+    name: certificatecontacts_v1beta2
+  - apiVersion: keyvault.azure.m.upbound.io/v1beta1
+    filename: keyvault.azure.m.upbound.io/managedhardwaresecuritymoduleroledefinition_v1beta1.json
+    kind: ManagedHardwareSecurityModuleRoleDefinition
+    name: managedhardwaresecuritymoduleroledefinition_v1beta1
+  - apiVersion: keyvault.azure.m.upbound.io/v1beta1
+    filename: keyvault.azure.m.upbound.io/managedhardwaresecuritymodulekeyrotationpolicy_v1beta1.json
+    kind: ManagedHardwareSecurityModuleKeyRotationPolicy
+    name: managedhardwaresecuritymodulekeyrotationpolicy_v1beta1
+  - apiVersion: keyvault.azure.m.upbound.io/v1beta1
+    filename: keyvault.azure.m.upbound.io/managedhardwaresecuritymoduleroleassignment_v1beta1.json
+    kind: ManagedHardwareSecurityModuleRoleAssignment
+    name: managedhardwaresecuritymoduleroleassignment_v1beta1
+  - apiVersion: keyvault.azure.m.upbound.io/v1beta1
+    filename: keyvault.azure.m.upbound.io/managedhardwaresecuritymodulekey_v1beta1.json
+    kind: ManagedHardwareSecurityModuleKey
+    name: managedhardwaresecuritymodulekey_v1beta1
 keyvault.azure.upbound.io:
   - apiVersion: keyvault.azure.upbound.io/v1beta1
     filename: keyvault.azure.upbound.io/key_v1beta1.json
@@ -13394,6 +13880,30 @@ keyvault.azure.upbound.io:
     filename: keyvault.azure.upbound.io/managedstorageaccount_v1beta1.json
     kind: ManagedStorageAccount
     name: managedstorageaccount_v1beta1
+  - apiVersion: keyvault.azure.upbound.io/v1beta2
+    filename: keyvault.azure.upbound.io/certificatecontacts_v1beta2.json
+    kind: CertificateContacts
+    name: certificatecontacts_v1beta2
+  - apiVersion: keyvault.azure.upbound.io/v1beta1
+    filename: keyvault.azure.upbound.io/managedhardwaresecuritymoduleroledefinition_v1beta1.json
+    kind: ManagedHardwareSecurityModuleRoleDefinition
+    name: managedhardwaresecuritymoduleroledefinition_v1beta1
+  - apiVersion: keyvault.azure.upbound.io/v1beta3
+    filename: keyvault.azure.upbound.io/vault_v1beta3.json
+    kind: Vault
+    name: vault_v1beta3
+  - apiVersion: keyvault.azure.upbound.io/v1beta1
+    filename: keyvault.azure.upbound.io/managedhardwaresecuritymodulekeyrotationpolicy_v1beta1.json
+    kind: ManagedHardwareSecurityModuleKeyRotationPolicy
+    name: managedhardwaresecuritymodulekeyrotationpolicy_v1beta1
+  - apiVersion: keyvault.azure.upbound.io/v1beta1
+    filename: keyvault.azure.upbound.io/managedhardwaresecuritymoduleroleassignment_v1beta1.json
+    kind: ManagedHardwareSecurityModuleRoleAssignment
+    name: managedhardwaresecuritymoduleroleassignment_v1beta1
+  - apiVersion: keyvault.azure.upbound.io/v1beta1
+    filename: keyvault.azure.upbound.io/managedhardwaresecuritymodulekey_v1beta1.json
+    kind: ManagedHardwareSecurityModuleKey
+    name: managedhardwaresecuritymodulekey_v1beta1
 kiali.io:
   - apiVersion: kiali.io/v1alpha1
     filename: kiali.io/kiali_v1alpha1.json
@@ -13802,6 +14312,18 @@ kusto.azure.m.upbound.io:
     filename: kusto.azure.m.upbound.io/attacheddatabaseconfiguration_v1beta1.json
     kind: AttachedDatabaseConfiguration
     name: attacheddatabaseconfiguration_v1beta1
+  - apiVersion: kusto.azure.m.upbound.io/v1beta2
+    filename: kusto.azure.m.upbound.io/attacheddatabaseconfiguration_v1beta2.json
+    kind: AttachedDatabaseConfiguration
+    name: attacheddatabaseconfiguration_v1beta2
+  - apiVersion: kusto.azure.m.upbound.io/v1beta2
+    filename: kusto.azure.m.upbound.io/cluster_v1beta2.json
+    kind: Cluster
+    name: cluster_v1beta2
+  - apiVersion: kusto.azure.m.upbound.io/v1beta2
+    filename: kusto.azure.m.upbound.io/eventgriddataconnection_v1beta2.json
+    kind: EventGridDataConnection
+    name: eventgriddataconnection_v1beta2
 kusto.azure.upbound.io:
   - apiVersion: kusto.azure.upbound.io/v1beta1
     filename: kusto.azure.upbound.io/database_v1beta1.json
@@ -13847,6 +14369,18 @@ kusto.azure.upbound.io:
     filename: kusto.azure.upbound.io/attacheddatabaseconfiguration_v1beta2.json
     kind: AttachedDatabaseConfiguration
     name: attacheddatabaseconfiguration_v1beta2
+  - apiVersion: kusto.azure.upbound.io/v1beta3
+    filename: kusto.azure.upbound.io/cluster_v1beta3.json
+    kind: Cluster
+    name: cluster_v1beta3
+  - apiVersion: kusto.azure.upbound.io/v1beta3
+    filename: kusto.azure.upbound.io/attacheddatabaseconfiguration_v1beta3.json
+    kind: AttachedDatabaseConfiguration
+    name: attacheddatabaseconfiguration_v1beta3
+  - apiVersion: kusto.azure.upbound.io/v1beta2
+    filename: kusto.azure.upbound.io/eventgriddataconnection_v1beta2.json
+    kind: EventGridDataConnection
+    name: eventgriddataconnection_v1beta2
 kustomize.toolkit.fluxcd.io:
   - apiVersion: kustomize.toolkit.fluxcd.io/v1beta1
     filename: kustomize.toolkit.fluxcd.io/kustomization_v1beta1.json
@@ -14487,6 +15021,22 @@ machinelearningservices.azure.m.upbound.io:
     filename: machinelearningservices.azure.m.upbound.io/workspaceoutboundrulefqdn_v1beta1.json
     kind: WorkspaceOutboundRuleFqdn
     name: workspaceoutboundrulefqdn_v1beta1
+  - apiVersion: machinelearningservices.azure.m.upbound.io/v1beta1
+    filename: machinelearningservices.azure.m.upbound.io/datastoreblobstorage_v1beta1.json
+    kind: DatastoreBlobstorage
+    name: datastoreblobstorage_v1beta1
+  - apiVersion: machinelearningservices.azure.m.upbound.io/v1beta1
+    filename: machinelearningservices.azure.m.upbound.io/datastorefileshare_v1beta1.json
+    kind: DatastoreFileshare
+    name: datastorefileshare_v1beta1
+  - apiVersion: machinelearningservices.azure.m.upbound.io/v1beta1
+    filename: machinelearningservices.azure.m.upbound.io/datastoredatalakegen2_v1beta1.json
+    kind: DatastoreDatalakeGen2
+    name: datastoredatalakegen2_v1beta1
+  - apiVersion: machinelearningservices.azure.m.upbound.io/v1beta1
+    filename: machinelearningservices.azure.m.upbound.io/inferencecluster_v1beta1.json
+    kind: InferenceCluster
+    name: inferencecluster_v1beta1
 machinelearningservices.azure.upbound.io:
   - apiVersion: machinelearningservices.azure.upbound.io/v1beta2
     filename: machinelearningservices.azure.upbound.io/synapsespark_v1beta2.json
@@ -14540,6 +15090,22 @@ machinelearningservices.azure.upbound.io:
     filename: machinelearningservices.azure.upbound.io/workspaceoutboundrulefqdn_v1beta1.json
     kind: WorkspaceOutboundRuleFqdn
     name: workspaceoutboundrulefqdn_v1beta1
+  - apiVersion: machinelearningservices.azure.upbound.io/v1beta1
+    filename: machinelearningservices.azure.upbound.io/datastoreblobstorage_v1beta1.json
+    kind: DatastoreBlobstorage
+    name: datastoreblobstorage_v1beta1
+  - apiVersion: machinelearningservices.azure.upbound.io/v1beta1
+    filename: machinelearningservices.azure.upbound.io/datastorefileshare_v1beta1.json
+    kind: DatastoreFileshare
+    name: datastorefileshare_v1beta1
+  - apiVersion: machinelearningservices.azure.upbound.io/v1beta1
+    filename: machinelearningservices.azure.upbound.io/datastoredatalakegen2_v1beta1.json
+    kind: DatastoreDatalakeGen2
+    name: datastoredatalakegen2_v1beta1
+  - apiVersion: machinelearningservices.azure.upbound.io/v1beta1
+    filename: machinelearningservices.azure.upbound.io/inferencecluster_v1beta1.json
+    kind: InferenceCluster
+    name: inferencecluster_v1beta1
 maintenance.azure.m.upbound.io:
   - apiVersion: maintenance.azure.m.upbound.io/v1beta1
     filename: maintenance.azure.m.upbound.io/maintenanceassignmentvirtualmachine_v1beta1.json
@@ -14596,6 +15162,10 @@ managedidentity.azure.m.upbound.io:
     filename: managedidentity.azure.m.upbound.io/userassignedidentity_v1beta1.json
     kind: UserAssignedIdentity
     name: userassignedidentity_v1beta1
+  - apiVersion: managedidentity.azure.m.upbound.io/v1beta2
+    filename: managedidentity.azure.m.upbound.io/federatedidentitycredential_v1beta2.json
+    kind: FederatedIdentityCredential
+    name: federatedidentitycredential_v1beta2
 managedidentity.azure.upbound.io:
   - apiVersion: managedidentity.azure.upbound.io/v1beta1
     filename: managedidentity.azure.upbound.io/federatedidentitycredential_v1beta1.json
@@ -14605,6 +15175,10 @@ managedidentity.azure.upbound.io:
     filename: managedidentity.azure.upbound.io/userassignedidentity_v1beta1.json
     kind: UserAssignedIdentity
     name: userassignedidentity_v1beta1
+  - apiVersion: managedidentity.azure.upbound.io/v1beta2
+    filename: managedidentity.azure.upbound.io/federatedidentitycredential_v1beta2.json
+    kind: FederatedIdentityCredential
+    name: federatedidentitycredential_v1beta2
 managedkafka.cnrm.cloud.google.com:
   - apiVersion: managedkafka.cnrm.cloud.google.com/v1alpha1
     filename: managedkafka.cnrm.cloud.google.com/managedkafkatopic_v1alpha1.json
@@ -15180,6 +15754,10 @@ netapp.azure.m.upbound.io:
     filename: netapp.azure.m.upbound.io/snapshotpolicy_v1beta1.json
     kind: SnapshotPolicy
     name: snapshotpolicy_v1beta1
+  - apiVersion: netapp.azure.m.upbound.io/v1beta2
+    filename: netapp.azure.m.upbound.io/volume_v1beta2.json
+    kind: Volume
+    name: volume_v1beta2
 netapp.azure.upbound.io:
   - apiVersion: netapp.azure.upbound.io/v1beta2
     filename: netapp.azure.upbound.io/volume_v1beta2.json
@@ -15213,6 +15791,10 @@ netapp.azure.upbound.io:
     filename: netapp.azure.upbound.io/snapshotpolicy_v1beta1.json
     kind: SnapshotPolicy
     name: snapshotpolicy_v1beta1
+  - apiVersion: netapp.azure.upbound.io/v1beta3
+    filename: netapp.azure.upbound.io/volume_v1beta3.json
+    kind: Volume
+    name: volume_v1beta3
 network.azure.com:
   - apiVersion: network.azure.com/v1api20220701
     filename: network.azure.com/dnsforwardingrulesetsforwardingrule_v1api20220701.json
@@ -15943,6 +16525,62 @@ network.azure.m.upbound.io:
     filename: network.azure.m.upbound.io/privatelinkservice_v1beta1.json
     kind: PrivateLinkService
     name: privatelinkservice_v1beta1
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednscnamerecord_v1beta2.json
+    kind: PrivateDNSCNAMERecord
+    name: privatednscnamerecord_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/loadbalanceroutboundrule_v1beta2.json
+    kind: LoadBalancerOutboundRule
+    name: loadbalanceroutboundrule_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednssrvrecord_v1beta2.json
+    kind: PrivateDNSSRVRecord
+    name: privatednssrvrecord_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/loadbalancernatrule_v1beta2.json
+    kind: LoadBalancerNatRule
+    name: loadbalancernatrule_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/loadbalancer_v1beta2.json
+    kind: LoadBalancer
+    name: loadbalancer_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/loadbalancerrule_v1beta2.json
+    kind: LoadBalancerRule
+    name: loadbalancerrule_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednszonevirtualnetworklink_v1beta2.json
+    kind: PrivateDNSZoneVirtualNetworkLink
+    name: privatednszonevirtualnetworklink_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednsarecord_v1beta2.json
+    kind: PrivateDNSARecord
+    name: privatednsarecord_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/expressrouteconnection_v1beta2.json
+    kind: ExpressRouteConnection
+    name: expressrouteconnection_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednsmxrecord_v1beta2.json
+    kind: PrivateDNSMXRecord
+    name: privatednsmxrecord_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednstxtrecord_v1beta2.json
+    kind: PrivateDNSTXTRecord
+    name: privatednstxtrecord_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednsptrrecord_v1beta2.json
+    kind: PrivateDNSPTRRecord
+    name: privatednsptrrecord_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/applicationgateway_v1beta2.json
+    kind: ApplicationGateway
+    name: applicationgateway_v1beta2
+  - apiVersion: network.azure.m.upbound.io/v1beta2
+    filename: network.azure.m.upbound.io/privatednsaaaarecord_v1beta2.json
+    kind: PrivateDNSAAAARecord
+    name: privatednsaaaarecord_v1beta2
 network.azure.upbound.io:
   - apiVersion: network.azure.upbound.io/v1beta1
     filename: network.azure.upbound.io/firewallpolicyrulecollectiongroup_v1beta1.json
