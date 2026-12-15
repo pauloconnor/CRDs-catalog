@@ -18,7 +18,7 @@
         "forProvider": {
           "properties": {
             "contentTypesToCompress": {
-              "description": "An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.",
+              "description": "An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if is_compression_enabled is true.",
               "items": {
                 "type": "string"
               },
@@ -33,7 +33,7 @@
                     "description": "A cache_expiration_action block as defined above.",
                     "properties": {
                       "behavior": {
-                        "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                        "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                         "type": "string"
                       },
                       "duration": {
@@ -48,7 +48,7 @@
                     "description": "A cache_key_query_string_action block as defined above.",
                     "properties": {
                       "behavior": {
-                        "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                        "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                         "type": "string"
                       },
                       "parameters": {
@@ -598,7 +598,7 @@
               "type": "array"
             },
             "geoFilter": {
-              "description": "A set of Geo Filters for this CDN Endpoint. Each geo_filter block supports fields documented below.",
+              "description": "A set of Geo Filters for this CDN Endpoint. Each geo_filter block supports fields defined below.",
               "items": {
                 "properties": {
                   "action": {
@@ -629,7 +629,7 @@
                   "description": "A cache_expiration_action block as defined above.",
                   "properties": {
                     "behavior": {
-                      "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                      "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                       "type": "string"
                     },
                     "duration": {
@@ -644,7 +644,7 @@
                   "description": "A cache_key_query_string_action block as defined above.",
                   "properties": {
                     "behavior": {
-                      "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                      "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                       "type": "string"
                     },
                     "parameters": {
@@ -774,7 +774,7 @@
               "type": "string"
             },
             "origin": {
-              "description": "The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each origin block supports fields documented below. Changing this forces a new resource to be created.",
+              "description": "The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each origin block supports fields defined below. Changing this forces a new resource to be created.",
               "items": {
                 "properties": {
                   "hostName": {
@@ -904,7 +904,7 @@
               "additionalProperties": false
             },
             "querystringCachingBehaviour": {
-              "description": "Sets query string caching behavior. Allowed values are IgnoreQueryString, BypassCaching and UseQueryString. NotSet value can be used for Premium Verizon CDN profile. Defaults to IgnoreQueryString.",
+              "description": "Sets query string caching behaviour. Allowed values are IgnoreQueryString, BypassCaching and UseQueryString. NotSet value can be used for Premium Verizon CDN profile. Defaults to IgnoreQueryString.",
               "type": "string"
             },
             "resourceGroupName": {
@@ -1015,7 +1015,7 @@
           "description": "THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler.",
           "properties": {
             "contentTypesToCompress": {
-              "description": "An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.",
+              "description": "An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if is_compression_enabled is true.",
               "items": {
                 "type": "string"
               },
@@ -1030,7 +1030,7 @@
                     "description": "A cache_expiration_action block as defined above.",
                     "properties": {
                       "behavior": {
-                        "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                        "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                         "type": "string"
                       },
                       "duration": {
@@ -1045,7 +1045,7 @@
                     "description": "A cache_key_query_string_action block as defined above.",
                     "properties": {
                       "behavior": {
-                        "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                        "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                         "type": "string"
                       },
                       "parameters": {
@@ -1595,7 +1595,7 @@
               "type": "array"
             },
             "geoFilter": {
-              "description": "A set of Geo Filters for this CDN Endpoint. Each geo_filter block supports fields documented below.",
+              "description": "A set of Geo Filters for this CDN Endpoint. Each geo_filter block supports fields defined below.",
               "items": {
                 "properties": {
                   "action": {
@@ -1626,7 +1626,7 @@
                   "description": "A cache_expiration_action block as defined above.",
                   "properties": {
                     "behavior": {
-                      "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                      "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                       "type": "string"
                     },
                     "duration": {
@@ -1641,7 +1641,7 @@
                   "description": "A cache_key_query_string_action block as defined above.",
                   "properties": {
                     "behavior": {
-                      "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                      "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                       "type": "string"
                     },
                     "parameters": {
@@ -1771,7 +1771,7 @@
               "type": "string"
             },
             "origin": {
-              "description": "The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each origin block supports fields documented below. Changing this forces a new resource to be created.",
+              "description": "The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each origin block supports fields defined below. Changing this forces a new resource to be created.",
               "items": {
                 "properties": {
                   "hostName": {
@@ -1809,7 +1809,7 @@
               "type": "string"
             },
             "querystringCachingBehaviour": {
-              "description": "Sets query string caching behavior. Allowed values are IgnoreQueryString, BypassCaching and UseQueryString. NotSet value can be used for Premium Verizon CDN profile. Defaults to IgnoreQueryString.",
+              "description": "Sets query string caching behaviour. Allowed values are IgnoreQueryString, BypassCaching and UseQueryString. NotSet value can be used for Premium Verizon CDN profile. Defaults to IgnoreQueryString.",
               "type": "string"
             },
             "tags": {
@@ -1903,7 +1903,7 @@
         "atProvider": {
           "properties": {
             "contentTypesToCompress": {
-              "description": "An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types.",
+              "description": "An array of strings that indicates a content types on which compression will be applied. The value for the elements should be MIME types. Required if is_compression_enabled is true.",
               "items": {
                 "type": "string"
               },
@@ -1918,7 +1918,7 @@
                     "description": "A cache_expiration_action block as defined above.",
                     "properties": {
                       "behavior": {
-                        "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                        "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                         "type": "string"
                       },
                       "duration": {
@@ -1933,7 +1933,7 @@
                     "description": "A cache_key_query_string_action block as defined above.",
                     "properties": {
                       "behavior": {
-                        "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                        "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                         "type": "string"
                       },
                       "parameters": {
@@ -2487,7 +2487,7 @@
               "type": "string"
             },
             "geoFilter": {
-              "description": "A set of Geo Filters for this CDN Endpoint. Each geo_filter block supports fields documented below.",
+              "description": "A set of Geo Filters for this CDN Endpoint. Each geo_filter block supports fields defined below.",
               "items": {
                 "properties": {
                   "action": {
@@ -2518,7 +2518,7 @@
                   "description": "A cache_expiration_action block as defined above.",
                   "properties": {
                     "behavior": {
-                      "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                      "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                       "type": "string"
                     },
                     "duration": {
@@ -2533,7 +2533,7 @@
                   "description": "A cache_key_query_string_action block as defined above.",
                   "properties": {
                     "behavior": {
-                      "description": "The behavior of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
+                      "description": "The behaviour of the cache key for query strings. Valid values are Exclude, ExcludeAll, Include and IncludeAll.",
                       "type": "string"
                     },
                     "parameters": {
@@ -2667,7 +2667,7 @@
               "type": "string"
             },
             "origin": {
-              "description": "The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each origin block supports fields documented below. Changing this forces a new resource to be created.",
+              "description": "The set of origins of the CDN endpoint. When multiple origins exist, the first origin will be used as primary and rest will be used as failover options. Each origin block supports fields defined below. Changing this forces a new resource to be created.",
               "items": {
                 "properties": {
                   "hostName": {
@@ -2709,7 +2709,7 @@
               "type": "string"
             },
             "querystringCachingBehaviour": {
-              "description": "Sets query string caching behavior. Allowed values are IgnoreQueryString, BypassCaching and UseQueryString. NotSet value can be used for Premium Verizon CDN profile. Defaults to IgnoreQueryString.",
+              "description": "Sets query string caching behaviour. Allowed values are IgnoreQueryString, BypassCaching and UseQueryString. NotSet value can be used for Premium Verizon CDN profile. Defaults to IgnoreQueryString.",
               "type": "string"
             },
             "resourceGroupName": {
@@ -2774,6 +2774,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

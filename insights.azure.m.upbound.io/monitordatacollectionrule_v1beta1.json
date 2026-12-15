@@ -353,7 +353,7 @@
                         "items": {
                           "properties": {
                             "label": {
-                              "description": "The label of the filter. This label should be unique across all label_include_fileter block. Possible value is microsoft_metrics_include_label.",
+                              "description": "The label of the filter. This label should be unique across all label_include_filter block. Possible value is microsoft_metrics_include_label.",
                               "type": "string"
                             },
                             "value": {
@@ -1089,7 +1089,7 @@
               "additionalProperties": false
             },
             "kind": {
-              "description": "The kind of the Data Collection Rule. Possible values are Linux, Windows, AgentDirectToStore and WorkspaceTransforms. A rule of kind Linux does not allow for windows_event_log data sources. And a rule of kind Windows does not allow for syslog data sources. If kind is not specified, all kinds of data sources are allowed.",
+              "description": "The kind of the Data Collection Rule. Possible values are Linux, Windows, AgentDirectToStore, WorkspaceTransforms, and Direct. A rule of kind Linux does not allow for windows_event_log data sources, and a rule of kind Windows does not allow for syslog data sources. If kind is not specified, all kinds of data sources are allowed. A rule of kind Direct must use a data_collection_endpoint_id if you're sending data to a Log Analytics workspace configured for private link.",
               "type": "string"
             },
             "location": {
@@ -1571,7 +1571,7 @@
                         "items": {
                           "properties": {
                             "label": {
-                              "description": "The label of the filter. This label should be unique across all label_include_fileter block. Possible value is microsoft_metrics_include_label.",
+                              "description": "The label of the filter. This label should be unique across all label_include_filter block. Possible value is microsoft_metrics_include_label.",
                               "type": "string"
                             },
                             "value": {
@@ -2307,7 +2307,7 @@
               "additionalProperties": false
             },
             "kind": {
-              "description": "The kind of the Data Collection Rule. Possible values are Linux, Windows, AgentDirectToStore and WorkspaceTransforms. A rule of kind Linux does not allow for windows_event_log data sources. And a rule of kind Windows does not allow for syslog data sources. If kind is not specified, all kinds of data sources are allowed.",
+              "description": "The kind of the Data Collection Rule. Possible values are Linux, Windows, AgentDirectToStore, WorkspaceTransforms, and Direct. A rule of kind Linux does not allow for windows_event_log data sources, and a rule of kind Windows does not allow for syslog data sources. If kind is not specified, all kinds of data sources are allowed. A rule of kind Direct must use a data_collection_endpoint_id if you're sending data to a Log Analytics workspace configured for private link.",
               "type": "string"
             },
             "location": {
@@ -2688,7 +2688,7 @@
                         "items": {
                           "properties": {
                             "label": {
-                              "description": "The label of the filter. This label should be unique across all label_include_fileter block. Possible value is microsoft_metrics_include_label.",
+                              "description": "The label of the filter. This label should be unique across all label_include_filter block. Possible value is microsoft_metrics_include_label.",
                               "type": "string"
                             },
                             "value": {
@@ -2996,11 +2996,19 @@
               "type": "string"
             },
             "kind": {
-              "description": "The kind of the Data Collection Rule. Possible values are Linux, Windows, AgentDirectToStore and WorkspaceTransforms. A rule of kind Linux does not allow for windows_event_log data sources. And a rule of kind Windows does not allow for syslog data sources. If kind is not specified, all kinds of data sources are allowed.",
+              "description": "The kind of the Data Collection Rule. Possible values are Linux, Windows, AgentDirectToStore, WorkspaceTransforms, and Direct. A rule of kind Linux does not allow for windows_event_log data sources, and a rule of kind Windows does not allow for syslog data sources. If kind is not specified, all kinds of data sources are allowed. A rule of kind Direct must use a data_collection_endpoint_id if you're sending data to a Log Analytics workspace configured for private link.",
               "type": "string"
             },
             "location": {
               "description": "The Azure Region where the Data Collection Rule should exist. Changing this forces a new Data Collection Rule to be created.",
+              "type": "string"
+            },
+            "logsIngestionEndpoint": {
+              "description": "The endpoint used for ingesting logs.",
+              "type": "string"
+            },
+            "metricsIngestionEndpoint": {
+              "description": "The endpoint used for ingesting metrics.",
               "type": "string"
             },
             "resourceGroupName": {
@@ -3097,6 +3105,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

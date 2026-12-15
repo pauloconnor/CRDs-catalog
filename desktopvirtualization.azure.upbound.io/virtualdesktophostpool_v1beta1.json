@@ -39,7 +39,7 @@
               "type": "string"
             },
             "loadBalancerType": {
-              "description": "BreadthFirst load balancing distributes new user sessions across all available session hosts in the host pool. Possible values are BreadthFirst, DepthFirst and Persistent.\nDepthFirst load balancing distributes new user sessions to an available session host with the highest number of connections but has not reached its maximum session limit threshold.\nPersistent should be used if the host pool type is Personal",
+              "description": "The type of the load balancer. Possible values are BreadthFirst, DepthFirst, MultiplePersistent and Persistent. Refer to the Azure documentation for more information.",
               "type": "string"
             },
             "location": {
@@ -227,7 +227,7 @@
               "type": "string"
             },
             "loadBalancerType": {
-              "description": "BreadthFirst load balancing distributes new user sessions across all available session hosts in the host pool. Possible values are BreadthFirst, DepthFirst and Persistent.\nDepthFirst load balancing distributes new user sessions to an available session host with the highest number of connections but has not reached its maximum session limit threshold.\nPersistent should be used if the host pool type is Personal",
+              "description": "The type of the load balancer. Possible values are BreadthFirst, DepthFirst, MultiplePersistent and Persistent. Refer to the Azure documentation for more information.",
               "type": "string"
             },
             "location": {
@@ -437,7 +437,7 @@
               "type": "string"
             },
             "loadBalancerType": {
-              "description": "BreadthFirst load balancing distributes new user sessions across all available session hosts in the host pool. Possible values are BreadthFirst, DepthFirst and Persistent.\nDepthFirst load balancing distributes new user sessions to an available session host with the highest number of connections but has not reached its maximum session limit threshold.\nPersistent should be used if the host pool type is Personal",
+              "description": "The type of the load balancer. Possible values are BreadthFirst, DepthFirst, MultiplePersistent and Persistent. Refer to the Azure documentation for more information.",
               "type": "string"
             },
             "location": {
@@ -575,6 +575,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
