@@ -184,6 +184,26 @@
               "initialVariantWeight": {
                 "type": "number"
               },
+              "instancePools": {
+                "items": {
+                  "description": "Specifies an instance type and its priority for a heterogeneous endpoint.\nUse instance pools to configure a production variant with multiple instance\ntypes, enabling the endpoint to provision instances across different types\nbased on priority.",
+                  "properties": {
+                    "instanceType": {
+                      "type": "string"
+                    },
+                    "modelNameOverride": {
+                      "type": "string"
+                    },
+                    "priority": {
+                      "format": "int64",
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "type": "array"
+              },
               "instanceType": {
                 "type": "string"
               },
@@ -312,6 +332,10 @@
               "description": "OwnerAccountID is the AWS Account ID of the account that owns the\nbackend AWS service API resource.",
               "type": "string"
             },
+            "partition": {
+              "description": "Partition is the AWS partition in which the resource exists or will exist",
+              "type": "string"
+            },
             "region": {
               "description": "Region is the AWS region in which the resource exists or will exist.",
               "type": "string"
@@ -337,6 +361,11 @@
               "message": {
                 "description": "A human readable message indicating details about the transition.",
                 "type": "string"
+              },
+              "observedGeneration": {
+                "description": "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration\nis 9, the condition is out of date with respect to the current state of the instance.",
+                "format": "int64",
+                "type": "integer"
               },
               "reason": {
                 "description": "The reason for the condition's last transition.",
