@@ -96,6 +96,10 @@
         "atProvider": {
           "description": "StackObservation holds the observed (computed) fields from the grafana_cloud_stack data source.",
           "properties": {
+            "alertmanagerAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.",
+              "type": "string"
+            },
             "alertmanagerIPAllowListCname": {
               "description": "Comma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)",
               "type": "string"
@@ -117,6 +121,10 @@
               "format": "int64",
               "type": "integer"
             },
+            "cloudProviderURL": {
+              "description": "Base URL of the Cloud Provider API for this stack's cluster. This can be used with the `cloud_provider_url` provider config option to manage Cloud Provider resources for this stack.",
+              "type": "string"
+            },
             "clusterName": {
               "description": "Name of the cluster where this stack resides.",
               "type": "string"
@@ -125,12 +133,20 @@
               "description": "Slug of the cluster where this stack resides.",
               "type": "string"
             },
+            "connectionsAPIURL": {
+              "description": "Base URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.",
+              "type": "string"
+            },
             "deleteProtection": {
               "description": "Whether to enable delete protection for the stack, preventing accidental deletion.",
               "type": "boolean"
             },
             "description": {
               "description": "Description of stack.",
+              "type": "string"
+            },
+            "fleetManagementAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.",
               "type": "string"
             },
             "fleetManagementName": {
@@ -151,6 +167,13 @@
               },
               "type": "array"
             },
+            "fleetManagementPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "fleetManagementPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -161,6 +184,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "fleetManagementPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "fleetManagementPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)",
@@ -179,8 +206,16 @@
               "format": "int64",
               "type": "integer"
             },
+            "grafanasAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.",
+              "type": "string"
+            },
             "grafanasIPAllowListCname": {
               "description": "Comma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)",
+              "type": "string"
+            },
+            "graphiteAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.",
               "type": "string"
             },
             "graphiteIPAllowListCname": {
@@ -204,6 +239,13 @@
               },
               "type": "array"
             },
+            "graphitePrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Graphite (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "graphitePrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -214,6 +256,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "graphitePrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "graphitePrivateConnectivityInfoServiceName": {
               "description": "Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)",
@@ -240,6 +286,10 @@
               "description": "A map of labels to assign to the stack. Label keys and values must match the following regexp: \"^[a-zA-Z0-9/\\\\-._]+$\" and stacks cannot have more than 10 labels.",
               "type": "object"
             },
+            "logsAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.",
+              "type": "string"
+            },
             "logsIPAllowListCname": {
               "description": "Comma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)",
               "type": "string"
@@ -261,6 +311,13 @@
               },
               "type": "array"
             },
+            "logsPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Logs (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "logsPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -271,6 +328,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "logsPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "logsPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Logs when using AWS PrivateLink (only for AWS stacks)",
@@ -321,6 +382,13 @@
               },
               "type": "array"
             },
+            "otlpPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for OTLP (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "otlpPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -331,6 +399,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "otlpPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "otlpPrivateConnectivityInfoServiceName": {
               "description": "Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)",
@@ -354,6 +426,13 @@
               },
               "type": "array"
             },
+            "pdcAPIPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for PDC's API (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "pdcAPIPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -364,6 +443,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "pdcAPIPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "pdcAPIPrivateConnectivityInfoServiceName": {
               "description": "Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)",
@@ -383,6 +466,13 @@
               },
               "type": "array"
             },
+            "pdcGatewayPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "pdcGatewayPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -394,8 +484,16 @@
               },
               "type": "array"
             },
+            "pdcGatewayPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
+            },
             "pdcGatewayPrivateConnectivityInfoServiceName": {
               "description": "Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)",
+              "type": "string"
+            },
+            "profilesAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.",
               "type": "string"
             },
             "profilesIPAllowListCname": {
@@ -419,6 +517,13 @@
               },
               "type": "array"
             },
+            "profilesPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Profiles (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "profilesPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -429,6 +534,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "profilesPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "profilesPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)",
@@ -443,6 +552,10 @@
             "profilesUserID": {
               "format": "int64",
               "type": "integer"
+            },
+            "prometheusAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.",
+              "type": "string"
             },
             "prometheusIPAllowListCname": {
               "description": "Comma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)",
@@ -466,6 +579,13 @@
               },
               "type": "array"
             },
+            "prometheusPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Prometheus (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "prometheusPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -476,6 +596,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "prometheusPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "prometheusPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)",
@@ -506,8 +630,16 @@
               "description": "The region this stack is deployed to.",
               "type": "string"
             },
+            "smURL": {
+              "description": "Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the `sm_url` provider config option. Note: Synthetic Monitoring requires activation either via the `grafana_synthetic_monitoring_installation` resource or manually in the Grafana Cloud UI before it can be used.",
+              "type": "string"
+            },
             "status": {
               "description": "Status of the stack.",
+              "type": "string"
+            },
+            "tracesAllowlistURL": {
+              "description": "Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.",
               "type": "string"
             },
             "tracesIPAllowListCname": {
@@ -531,6 +663,13 @@
               },
               "type": "array"
             },
+            "tracesPrivateConnectivityInfoDomainNames": {
+              "description": "GCP Private Service Connect domain names for Traces (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "tracesPrivateConnectivityInfoPrivateDNS": {
               "description": "Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -541,6 +680,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "tracesPrivateConnectivityInfoServiceAttachment": {
+              "description": "GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "tracesPrivateConnectivityInfoServiceName": {
               "description": "Service Name for Traces when using AWS PrivateLink (only for AWS stacks)",
@@ -611,6 +754,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
