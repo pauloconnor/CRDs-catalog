@@ -23,6 +23,16 @@
           "description": "The ID of a customer-owned address pool. Use this parameter to let Amazon\nEC2 select an address from the address pool. Alternatively, specify a specific\naddress from the address pool.",
           "type": "string"
         },
+        "ipamPoolID": {
+          "description": "The ID of an IPAM pool which has an Amazon-provided or BYOIP public IPv4\nCIDR provisioned to it. For more information, see Allocate sequential Elastic\nIP addresses from an IPAM pool (https://docs.aws.amazon.com/vpc/latest/ipam/tutorials-eip-pool.html)\nin the Amazon VPC IPAM User Guide.",
+          "type": "string",
+          "x-kubernetes-validations": [
+            {
+              "message": "Value is immutable once set",
+              "rule": "self == oldSelf"
+            }
+          ]
+        },
         "networkBorderGroup": {
           "description": "A unique set of Availability Zones, Local Zones, or Wavelength Zones from\nwhich Amazon Web Services advertises IP addresses. Use this parameter to\nlimit the IP address to this location. IP addresses cannot move between network\nborder groups.",
           "type": "string"
@@ -66,6 +76,10 @@
               "description": "OwnerAccountID is the AWS Account ID of the account that owns the\nbackend AWS service API resource.",
               "type": "string"
             },
+            "partition": {
+              "description": "Partition is the AWS partition in which the resource exists or will exist",
+              "type": "string"
+            },
             "region": {
               "description": "Region is the AWS region in which the resource exists or will exist.",
               "type": "string"
@@ -99,6 +113,11 @@
               "message": {
                 "description": "A human readable message indicating details about the transition.",
                 "type": "string"
+              },
+              "observedGeneration": {
+                "description": "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration\nis 9, the condition is out of date with respect to the current state of the instance.",
+                "format": "int64",
+                "type": "integer"
               },
               "reason": {
                 "description": "The reason for the condition's last transition.",
