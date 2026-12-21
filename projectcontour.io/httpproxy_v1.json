@@ -46,6 +46,8 @@
                         },
                         "name": {
                           "description": "Name is the name of the header to match against. Name is required.\nHeader names are case insensitive.",
+                          "minLength": 1,
+                          "pattern": "^[^\\x00\\r\\n]*$",
                           "type": "string"
                         },
                         "notcontains": {
@@ -100,6 +102,7 @@
                         },
                         "name": {
                           "description": "Name is the name of the query parameter to match against. Name is required.\nQuery parameter names are case insensitive.",
+                          "minLength": 1,
                           "type": "string"
                         },
                         "prefix": {
@@ -137,6 +140,7 @@
               },
               "name": {
                 "description": "Name of the HTTPProxy",
+                "minLength": 1,
                 "type": "string"
               },
               "namespace": {
@@ -205,6 +209,8 @@
                         },
                         "name": {
                           "description": "Name is the name of the header to match against. Name is required.\nHeader names are case insensitive.",
+                          "minLength": 1,
+                          "pattern": "^[^\\x00\\r\\n]*$",
                           "type": "string"
                         },
                         "notcontains": {
@@ -259,6 +265,7 @@
                         },
                         "name": {
                           "description": "Name is the name of the query parameter to match against. Name is required.\nQuery parameter names are case insensitive.",
+                          "minLength": 1,
                           "type": "string"
                         },
                         "prefix": {
@@ -424,20 +431,34 @@
                   },
                   "host": {
                     "description": "The value of the host header in the HTTP health check request.\nIf left empty (default value), the name \"contour-envoy-healthcheck\"\nwill be used.",
+                    "pattern": "^[^\\x00-\\x08\\x0A-\\x1F\\x7F]*$",
                     "type": "string"
                   },
                   "intervalSeconds": {
                     "description": "The interval (seconds) between health checks",
                     "format": "int64",
+                    "maximum": 9223372035,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "panicThreshold": {
+                    "description": "The percentage of healthy hosts below which Envoy enters panic mode and\nbalances traffic across all hosts, including unhealthy ones.\nMust be within the range [0,100]. If not specified or set to 0, panic mode is disabled.",
+                    "format": "int32",
+                    "maximum": 100,
+                    "minimum": 0,
                     "type": "integer"
                   },
                   "path": {
                     "description": "HTTP endpoint used to perform health checks on upstream service",
+                    "minLength": 1,
+                    "pattern": "^[^\\x00-\\x08\\x0A-\\x1F\\x7F]*$",
                     "type": "string"
                   },
                   "timeoutSeconds": {
                     "description": "The time to wait (seconds) for a health check response",
                     "format": "int64",
+                    "maximum": 9223372035,
+                    "minimum": 0,
                     "type": "integer"
                   },
                   "unhealthyThresholdCount": {
@@ -473,6 +494,7 @@
                   "maxInternalRedirects": {
                     "description": "MaxInternalRedirects An internal redirect is not handled, unless the number of previous internal\nredirects that a downstream request has encountered is lower than this value.",
                     "format": "int32",
+                    "minimum": 0,
                     "type": "integer"
                   },
                   "redirectResponseCodes": {
@@ -489,6 +511,7 @@
                       "format": "int32",
                       "type": "integer"
                     },
+                    "maxItems": 5,
                     "type": "array"
                   }
                 },
@@ -638,6 +661,7 @@
                         "replacement": {
                           "description": "Replacement is the string that the routing path prefix\nwill be replaced with. This must not be empty.",
                           "minLength": 1,
+                          "pattern": "^[^\\x00\\r\\n]*$",
                           "type": "string"
                         }
                       },
@@ -707,6 +731,7 @@
                                       "headerName": {
                                         "description": "HeaderName defines the name of the header to look for on the request.",
                                         "minLength": 1,
+                                        "pattern": "^[^\\x00\\r\\n]*$",
                                         "type": "string"
                                       }
                                     },
@@ -744,6 +769,8 @@
                                             },
                                             "name": {
                                               "description": "Name is the name of the header to match against. Name is required.\nHeader names are case insensitive.",
+                                              "minLength": 1,
+                                              "pattern": "^[^\\x00\\r\\n]*$",
                                               "type": "string"
                                             },
                                             "notcontains": {
@@ -823,6 +850,7 @@
                       "burst": {
                         "description": "Burst defines the number of requests above the requests per\nunit that should be allowed within a short period of time.",
                         "format": "int32",
+                        "minimum": 0,
                         "type": "integer"
                       },
                       "requests": {
@@ -838,6 +866,7 @@
                           "properties": {
                             "name": {
                               "description": "Name represents a key of a header",
+                              "maxLength": 16384,
                               "minLength": 1,
                               "type": "string"
                             },
@@ -890,6 +919,7 @@
                   "remove": {
                     "description": "Remove specifies a list of HTTP header names to remove.",
                     "items": {
+                      "maxLength": 16384,
                       "type": "string"
                     },
                     "type": "array"
@@ -901,6 +931,7 @@
                       "properties": {
                         "name": {
                           "description": "Name represents a key of a header",
+                          "maxLength": 16384,
                           "minLength": 1,
                           "type": "string"
                         },
@@ -935,7 +966,7 @@
                   },
                   "path": {
                     "description": "Path allows for redirection to a different path from the\noriginal on the request. The path must start with a\nleading slash.\nNote: Only one of Path or Prefix can be defined.",
-                    "pattern": "^\\/.*$",
+                    "pattern": "^\\/[^\\x00\\r\\n]*$",
                     "type": "string"
                   },
                   "port": {
@@ -947,7 +978,7 @@
                   },
                   "prefix": {
                     "description": "Prefix defines the value to swap the matched prefix or path with.\nThe prefix must start with a leading slash.\nNote: Only one of Path or Prefix can be defined.",
-                    "pattern": "^\\/.*$",
+                    "pattern": "^\\/[^\\x00\\r\\n]*$",
                     "type": "string"
                   },
                   "scheme": {
@@ -981,6 +1012,7 @@
                   "remove": {
                     "description": "Remove specifies a list of HTTP header names to remove.",
                     "items": {
+                      "maxLength": 16384,
                       "type": "string"
                     },
                     "type": "array"
@@ -992,6 +1024,7 @@
                       "properties": {
                         "name": {
                           "description": "Name represents a key of a header",
+                          "maxLength": 16384,
                           "minLength": 1,
                           "type": "string"
                         },
@@ -1033,6 +1066,7 @@
                     "description": "RetriableStatusCodes specifies the HTTP status codes that should be retried.\nThis field is only respected when you include `retriable-status-codes` in the `RetryOn` field.",
                     "items": {
                       "format": "int32",
+                      "minimum": 0,
                       "type": "integer"
                     },
                     "type": "array"
@@ -1175,6 +1209,7 @@
                         "remove": {
                           "description": "Remove specifies a list of HTTP header names to remove.",
                           "items": {
+                            "maxLength": 16384,
                             "type": "string"
                           },
                           "type": "array"
@@ -1186,6 +1221,7 @@
                             "properties": {
                               "name": {
                                 "description": "Name represents a key of a header",
+                                "maxLength": 16384,
                                 "minLength": 1,
                                 "type": "string"
                               },
@@ -1214,6 +1250,7 @@
                         "remove": {
                           "description": "Remove specifies a list of HTTP header names to remove.",
                           "items": {
+                            "maxLength": 16384,
                             "type": "string"
                           },
                           "type": "array"
@@ -1225,6 +1262,7 @@
                             "properties": {
                               "name": {
                                 "description": "Name represents a key of a header",
+                                "maxLength": 16384,
                                 "minLength": 1,
                                 "type": "string"
                               },
@@ -1289,11 +1327,13 @@
                           "description": "Key which is expected to be present in the 'subjectAltName' of the presented certificate.\nDeprecated: migrate to using the plural field subjectNames.",
                           "maxLength": 250,
                           "minLength": 1,
+                          "pattern": "^[^\\x00\\r\\n]*$",
                           "type": "string"
                         },
                         "subjectNames": {
                           "description": "List of keys, of which at least one is expected to be present in the 'subjectAltName of the\npresented certificate.",
                           "items": {
+                            "pattern": "^[^\\x00\\r\\n]*$",
                             "type": "string"
                           },
                           "maxItems": 8,
@@ -1317,6 +1357,7 @@
                     "weight": {
                       "description": "Weight defines percentage of traffic to balance traffic",
                       "format": "int64",
+                      "maximum": 4294967295,
                       "minimum": 0,
                       "type": "integer"
                     }
@@ -1367,21 +1408,34 @@
                 "healthyThresholdCount": {
                   "description": "The number of healthy health checks required before a host is marked healthy",
                   "format": "int32",
+                  "minimum": 0,
                   "type": "integer"
                 },
                 "intervalSeconds": {
                   "description": "The interval (seconds) between health checks",
                   "format": "int64",
+                  "maximum": 9223372035,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "panicThreshold": {
+                  "description": "The percentage of healthy hosts below which Envoy enters panic mode and\nbalances traffic across all hosts, including unhealthy ones.\nMust be within the range [0,100]. If not specified or set to 0, panic mode is disabled.",
+                  "format": "int32",
+                  "maximum": 100,
+                  "minimum": 0,
                   "type": "integer"
                 },
                 "timeoutSeconds": {
                   "description": "The time to wait (seconds) for a health check response",
                   "format": "int64",
+                  "maximum": 9223372035,
+                  "minimum": 0,
                   "type": "integer"
                 },
                 "unhealthyThresholdCount": {
                   "description": "The number of unhealthy health checks required before a host is marked unhealthy",
                   "format": "int32",
+                  "minimum": 0,
                   "type": "integer"
                 }
               },
@@ -1592,6 +1646,7 @@
                       "remove": {
                         "description": "Remove specifies a list of HTTP header names to remove.",
                         "items": {
+                          "maxLength": 16384,
                           "type": "string"
                         },
                         "type": "array"
@@ -1603,6 +1658,7 @@
                           "properties": {
                             "name": {
                               "description": "Name represents a key of a header",
+                              "maxLength": 16384,
                               "minLength": 1,
                               "type": "string"
                             },
@@ -1631,6 +1687,7 @@
                       "remove": {
                         "description": "Remove specifies a list of HTTP header names to remove.",
                         "items": {
+                          "maxLength": 16384,
                           "type": "string"
                         },
                         "type": "array"
@@ -1642,6 +1699,7 @@
                           "properties": {
                             "name": {
                               "description": "Name represents a key of a header",
+                              "maxLength": 16384,
                               "minLength": 1,
                               "type": "string"
                             },
@@ -1706,11 +1764,13 @@
                         "description": "Key which is expected to be present in the 'subjectAltName' of the presented certificate.\nDeprecated: migrate to using the plural field subjectNames.",
                         "maxLength": 250,
                         "minLength": 1,
+                        "pattern": "^[^\\x00\\r\\n]*$",
                         "type": "string"
                       },
                       "subjectNames": {
                         "description": "List of keys, of which at least one is expected to be present in the 'subjectAltName of the\npresented certificate.",
                         "items": {
+                          "pattern": "^[^\\x00\\r\\n]*$",
                           "type": "string"
                         },
                         "maxItems": 8,
@@ -1734,6 +1794,7 @@
                   "weight": {
                     "description": "Weight defines percentage of traffic to balance traffic",
                     "format": "int64",
+                    "maximum": 4294967295,
                     "minimum": 0,
                     "type": "integer"
                   }
@@ -1801,9 +1862,109 @@
                   "description": "If FailOpen is true, the client request is forwarded to the upstream service\neven if the authorization server fails to respond. This field should not be\nset in most cases. It is intended for use only while migrating applications\nfrom internal authorization to Contour external authorization.",
                   "type": "boolean"
                 },
+                "httpSettings": {
+                  "description": "HTTPAuthorizationServerSettings defines configurations for interacting with an external HTTP authorization server.",
+                  "properties": {
+                    "allowedAuthorizationHeaders": {
+                      "description": "AllowedAuthorizationHeaders specifies client request headers that will be sent to the authorization server.\nHost, Method, Path, Content-Length, and Authorization headers are additionally included in the list.",
+                      "items": {
+                        "description": "HTTPAuthorizationServerAllowedHeaders specifies how to conditionally match against allowed headers\nin the context of HTTP authorization. Regex support is intentionally excluded to simplify the user\nexperience and prevent potential issues. Only one of Prefix, Exact, Suffix or Contains must be provided.",
+                        "properties": {
+                          "contains": {
+                            "description": "Contains specifies a substring that must be present in the header name.",
+                            "type": "string"
+                          },
+                          "exact": {
+                            "description": "Exact specifies a string that the header name must be equal to.",
+                            "type": "string"
+                          },
+                          "ignoreCase": {
+                            "description": "IgnoreCase specifies whether string matching should be case-insensitive.",
+                            "type": "boolean"
+                          },
+                          "prefix": {
+                            "description": "Prefix defines a prefix match for the header name.",
+                            "type": "string"
+                          },
+                          "suffix": {
+                            "description": "Suffix defines a suffix match for a header name.",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object",
+                        "x-kubernetes-validations": [
+                          {
+                            "message": "only one of prefix, suffix, exact, and contains should be set in the allowedHeader",
+                            "rule": "(has(self.exact) ? 1 : 0) + (has(self.prefix) ? 1 : 0) + (has(self.suffix) ? 1 : 0) + (has(self.contains) ? 1 : 0) == 1"
+                          }
+                        ],
+                        "additionalProperties": false
+                      },
+                      "type": "array"
+                    },
+                    "allowedUpstreamHeaders": {
+                      "description": "AllowedUpstreamHeaders specifies response headers from the authorization server\nthat may be added to the original client request before sending it to the upstream.",
+                      "items": {
+                        "description": "HTTPAuthorizationServerAllowedHeaders specifies how to conditionally match against allowed headers\nin the context of HTTP authorization. Regex support is intentionally excluded to simplify the user\nexperience and prevent potential issues. Only one of Prefix, Exact, Suffix or Contains must be provided.",
+                        "properties": {
+                          "contains": {
+                            "description": "Contains specifies a substring that must be present in the header name.",
+                            "type": "string"
+                          },
+                          "exact": {
+                            "description": "Exact specifies a string that the header name must be equal to.",
+                            "type": "string"
+                          },
+                          "ignoreCase": {
+                            "description": "IgnoreCase specifies whether string matching should be case-insensitive.",
+                            "type": "boolean"
+                          },
+                          "prefix": {
+                            "description": "Prefix defines a prefix match for the header name.",
+                            "type": "string"
+                          },
+                          "suffix": {
+                            "description": "Suffix defines a suffix match for a header name.",
+                            "type": "string"
+                          }
+                        },
+                        "type": "object",
+                        "x-kubernetes-validations": [
+                          {
+                            "message": "only one of prefix, suffix, exact, and contains should be set in the allowedHeader",
+                            "rule": "(has(self.exact) ? 1 : 0) + (has(self.prefix) ? 1 : 0) + (has(self.suffix) ? 1 : 0) + (has(self.contains) ? 1 : 0) == 1"
+                          }
+                        ],
+                        "additionalProperties": false
+                      },
+                      "type": "array"
+                    },
+                    "pathPrefix": {
+                      "description": "PathPrefix Sets a prefix to the value of authorization request header Path.",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                },
                 "responseTimeout": {
                   "description": "ResponseTimeout configures maximum time to wait for a check response from the authorization server.\nTimeout durations are expressed in the Go [Duration format](https://godoc.org/time#ParseDuration).\nValid time units are \"ns\", \"us\" (or \"\u00b5s\"), \"ms\", \"s\", \"m\", \"h\".\nThe string \"infinity\" is also a valid input and specifies no timeout.",
                   "pattern": "^(((\\d*(\\.\\d*)?h)|(\\d*(\\.\\d*)?m)|(\\d*(\\.\\d*)?s)|(\\d*(\\.\\d*)?ms)|(\\d*(\\.\\d*)?us)|(\\d*(\\.\\d*)?\u00b5s)|(\\d*(\\.\\d*)?ns))+|infinity|infinite)$",
+                  "type": "string",
+                  "x-kubernetes-validations": [
+                    {
+                      "message": "must be less than 4294967296s",
+                      "rule": "self == 'infinity' || self == 'infinite' || duration(self) < duration('4294967296s')"
+                    }
+                  ]
+                },
+                "serviceType": {
+                  "default": "grpc",
+                  "description": "ServiceType sets the protocol used to communicate with\nthe external authorization server.",
+                  "enum": [
+                    "http",
+                    "grpc"
+                  ],
                   "type": "string"
                 },
                 "withRequestBody": {
@@ -1830,6 +1991,12 @@
                 }
               },
               "type": "object",
+              "x-kubernetes-validations": [
+                {
+                  "message": "httpSettings can only be set when serviceType is 'http'",
+                  "rule": "!has(self.httpSettings) || self.serviceType == 'http'"
+                }
+              ],
               "additionalProperties": false
             },
             "corsPolicy": {
@@ -1862,6 +2029,7 @@
                 "allowOrigin": {
                   "description": "AllowOrigin specifies the origins that will be allowed to do CORS requests.\nAllowed values include \"*\" which signifies any origin is allowed, an exact\norigin of the form \"scheme://host[:port]\" (where port is optional), or a valid\nregex pattern.\nNote that regex patterns are validated and a simple \"glob\" pattern (e.g. *.foo.com)\nwill be rejected or produce unexpected matches when applied as a regex.",
                   "items": {
+                    "minLength": 1,
                     "type": "string"
                   },
                   "minItems": 1,
@@ -1896,6 +2064,7 @@
             },
             "fqdn": {
               "description": "The fully qualified domain name of the root of the ingress tree\nall leaves of the DAG rooted at this object relate to the fqdn.",
+              "minLength": 1,
               "pattern": "^(\\*\\.)?[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",
               "type": "string"
             },
@@ -1975,18 +2144,45 @@
                     "description": "Issuer that JWTs are required to have in the \"iss\" field.\nIf not provided, JWT issuers are not checked.",
                     "type": "string"
                   },
+                  "localJWKS": {
+                    "description": "Local JWKS loads signing keys from a Kubernetes Secret.",
+                    "properties": {
+                      "key": {
+                        "description": "The key of the secret that contains the JWKS.",
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "secretName": {
+                        "description": "The name of the secret that contains the JWKS.",
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "key",
+                      "secretName"
+                    ],
+                    "type": "object",
+                    "additionalProperties": false
+                  },
                   "name": {
                     "description": "Unique name for the provider.",
                     "minLength": 1,
                     "type": "string"
                   },
                   "remoteJWKS": {
-                    "description": "Remote JWKS to use for verifying JWT signatures.",
+                    "description": "Remote JWKS fetches signing keys from an HTTP(S) endpoint.",
                     "properties": {
                       "cacheDuration": {
                         "description": "How long to cache the JWKS locally. If not specified,\nEnvoy's default of 5m applies.",
                         "pattern": "^(((\\d*(\\.\\d*)?h)|(\\d*(\\.\\d*)?m)|(\\d*(\\.\\d*)?s)|(\\d*(\\.\\d*)?ms)|(\\d*(\\.\\d*)?us)|(\\d*(\\.\\d*)?\u00b5s)|(\\d*(\\.\\d*)?ns))+)$",
-                        "type": "string"
+                        "type": "string",
+                        "x-kubernetes-validations": [
+                          {
+                            "message": "must be at least 1ms and less than 9000000000s",
+                            "rule": "duration(self) >= duration('1ms') && duration(self) < duration('9000000000s')"
+                          }
+                        ]
                       },
                       "dnsLookupFamily": {
                         "description": "The DNS IP address resolution policy for the JWKS URI.\nWhen configured as \"v4\", the DNS resolver will only perform a lookup\nfor addresses in the IPv4 family. If \"v6\" is configured, the DNS resolver\nwill only perform a lookup for addresses in the IPv6 family.\nIf \"all\" is configured, the DNS resolver\nwill perform a lookup for addresses in both the IPv4 and IPv6 family.\nIf \"auto\" is configured, the DNS resolver will first perform a lookup\nfor addresses in the IPv6 family and fallback to a lookup for addresses\nin the IPv4 family. If not specified, the Contour-wide setting defined\nin the config file or ContourConfiguration applies (defaults to \"auto\").\nSee https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/cluster.proto.html#envoy-v3-api-enum-config-cluster-v3-cluster-dnslookupfamily\nfor more information.",
@@ -2000,11 +2196,18 @@
                       "timeout": {
                         "description": "How long to wait for a response from the URI.\nIf not specified, a default of 1s applies.",
                         "pattern": "^(((\\d*(\\.\\d*)?h)|(\\d*(\\.\\d*)?m)|(\\d*(\\.\\d*)?s)|(\\d*(\\.\\d*)?ms)|(\\d*(\\.\\d*)?us)|(\\d*(\\.\\d*)?\u00b5s)|(\\d*(\\.\\d*)?ns))+)$",
-                        "type": "string"
+                        "type": "string",
+                        "x-kubernetes-validations": [
+                          {
+                            "message": "must be less than 4294967296s",
+                            "rule": "duration(self) < duration('4294967296s')"
+                          }
+                        ]
                       },
                       "uri": {
                         "description": "The URI for the JWKS.",
                         "minLength": 1,
+                        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://([A-Za-z0-9.-]+|\\[[0-9A-Fa-f:.]+\\])(:[0-9]+)?([/?#][!-~]*)?$",
                         "type": "string"
                       },
                       "validation": {
@@ -2020,11 +2223,13 @@
                             "description": "Key which is expected to be present in the 'subjectAltName' of the presented certificate.\nDeprecated: migrate to using the plural field subjectNames.",
                             "maxLength": 250,
                             "minLength": 1,
+                            "pattern": "^[^\\x00\\r\\n]*$",
                             "type": "string"
                           },
                           "subjectNames": {
                             "description": "List of keys, of which at least one is expected to be present in the 'subjectAltName of the\npresented certificate.",
                             "items": {
+                              "pattern": "^[^\\x00\\r\\n]*$",
                               "type": "string"
                             },
                             "maxItems": 8,
@@ -2054,10 +2259,15 @@
                   }
                 },
                 "required": [
-                  "name",
-                  "remoteJWKS"
+                  "name"
                 ],
                 "type": "object",
+                "x-kubernetes-validations": [
+                  {
+                    "message": "exactly one of remoteJWKS or localJWKS must be set",
+                    "rule": "(has(self.remoteJWKS) && !has(self.localJWKS)) || (!has(self.remoteJWKS) && has(self.localJWKS))"
+                  }
+                ],
                 "additionalProperties": false
               },
               "type": "array"
@@ -2112,6 +2322,7 @@
                                     "headerName": {
                                       "description": "HeaderName defines the name of the header to look for on the request.",
                                       "minLength": 1,
+                                      "pattern": "^[^\\x00\\r\\n]*$",
                                       "type": "string"
                                     }
                                   },
@@ -2149,6 +2360,8 @@
                                           },
                                           "name": {
                                             "description": "Name is the name of the header to match against. Name is required.\nHeader names are case insensitive.",
+                                            "minLength": 1,
+                                            "pattern": "^[^\\x00\\r\\n]*$",
                                             "type": "string"
                                           },
                                           "notcontains": {
@@ -2228,6 +2441,7 @@
                     "burst": {
                       "description": "Burst defines the number of requests above the requests per\nunit that should be allowed within a short period of time.",
                       "format": "int32",
+                      "minimum": 0,
                       "type": "integer"
                     },
                     "requests": {
@@ -2243,6 +2457,7 @@
                         "properties": {
                           "name": {
                             "description": "Name represents a key of a header",
+                            "maxLength": 16384,
                             "minLength": 1,
                             "type": "string"
                           },
