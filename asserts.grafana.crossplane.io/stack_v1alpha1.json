@@ -1,5 +1,5 @@
 {
-  "description": "Stack is the Schema for the Stacks API. Manages the Asserts Stack configuration. This resource configures the Asserts stack with the required API tokens for integration with Grafana Cloud services. It performs the full onboarding flow: Provisions API tokensConfigures datasets (auto-detected or manually specified)Enables the stack By default, datasets are auto-configured based on detected metrics. To manually configure datasets (e.g., when using non-standard label names), use the dataset block. The cloud_access_policy_token is used internally for GCom API access, Mimir metrics authentication, and assertion detector webhook authentication. Create a Cloud Access Policy with the following scopes: stacks:read, metrics:read, metrics:write. The grafana_token is a Grafana Service Account token used for installing dashboards and Grafana Managed Alerts.",
+  "description": "Stack is the Schema for the Stacks API. Manages the Asserts Stack configuration. This resource configures the Asserts stack with the required API tokens for integration with Grafana Cloud services. It performs the full onboarding flow: Provisions API tokensConfigures datasets (auto-detected or manually specified)Enables the stack By default, datasets are auto-configured based on detected metrics. To manually configure datasets (e.g., when using non-standard label names), use the dataset block. The cloud_access_policy_token is used internally for GCom API access, Mimir metrics authentication, and assertion detector webhook authentication. Create a Cloud Access Policy with the following scopes: stacks:read, asserts-graph:write, metrics:read, metrics:write. The asserts-graph:write scope permits graph instance creation during onboarding; stacks:read alone does not permit this operation. The grafana_token is a Grafana Service Account token used for installing dashboards and Grafana Managed Alerts.",
   "properties": {
     "apiVersion": {
       "description": "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
@@ -27,7 +27,7 @@
         "forProvider": {
           "properties": {
             "cloudAccessPolicyTokenSecretRef": {
-              "description": "(String, Sensitive) A Grafana Cloud Access Policy token with the following scopes: stacks:read, metrics:read, metrics:write. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.\nA Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.",
+              "description": "graph:write, metrics:read, metrics:write. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.\nA Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.",
               "properties": {
                 "key": {
                   "description": "The key to select.",
@@ -164,7 +164,7 @@
           "description": "THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler.",
           "properties": {
             "cloudAccessPolicyTokenSecretRef": {
-              "description": "(String, Sensitive) A Grafana Cloud Access Policy token with the following scopes: stacks:read, metrics:read, metrics:write. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.\nA Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `metrics:read`, `metrics:write`. This token is used for GCom API access, Mimir authentication, and assertion detector webhook authentication.",
+              "description": "graph:write, metrics:read, metrics:write. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.\nA Grafana Cloud Access Policy token with the following scopes: `stacks:read`, `asserts-graph:write`, `metrics:read`, `metrics:write`. This token is used for GCom API access, including graph instance creation during onboarding, Mimir authentication, and assertion detector webhook authentication.",
               "properties": {
                 "key": {
                   "description": "The key to select.",
@@ -545,6 +545,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
