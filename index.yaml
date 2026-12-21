@@ -2187,6 +2187,11 @@ attestation.azure.upbound.io:
     filename: attestation.azure.upbound.io/provider_v1beta1.json
     kind: Provider
     name: provider_v1beta1
+audit.gatekeeper.sh:
+  - apiVersion: audit.gatekeeper.sh/v1alpha1
+    filename: audit.gatekeeper.sh/audittrigger_v1alpha1.json
+    kind: AuditTrigger
+    name: audittrigger_v1alpha1
 auditlog.cattle.io:
   - apiVersion: auditlog.cattle.io/v1
     filename: auditlog.cattle.io/auditpolicy_v1.json
@@ -5285,6 +5290,10 @@ connection.gatekeeper.sh:
     filename: connection.gatekeeper.sh/connection_v1alpha1.json
     kind: Connection
     name: connection_v1alpha1
+  - apiVersion: connection.gatekeeper.sh/v1beta1
+    filename: connection.gatekeeper.sh/connection_v1beta1.json
+    kind: Connection
+    name: connection_v1beta1
 connections.grafana.crossplane.io:
   - apiVersion: connections.grafana.crossplane.io/v1alpha1
     filename: connections.grafana.crossplane.io/metricsendpointscrapejob_v1alpha1.json
