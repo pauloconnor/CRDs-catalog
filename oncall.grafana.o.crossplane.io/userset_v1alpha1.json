@@ -16,7 +16,14 @@
       "properties": {
         "forProvider": {
           "description": "UserSetParameters defines the input parameters for the grafana_oncall_users data source.",
-          "type": "object"
+          "properties": {
+            "teamID": {
+              "description": "Return only the members of this team, using the ID from the `grafana_oncall_team` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `grafana_oncall_integration`, this attribute does not accept `\"null\"`: there is no filter for users who belong to no team.",
+              "type": "string"
+            }
+          },
+          "type": "object",
+          "additionalProperties": false
         },
         "managementPolicies": {
           "default": [
@@ -86,9 +93,35 @@
         "atProvider": {
           "description": "UserSetObservation holds the observed (computed) fields from the grafana_oncall_users data source.",
           "properties": {
+            "teamID": {
+              "description": "Return only the members of this team, using the ID from the `grafana_oncall_team` data source. A team ID that does not exist returns no users instead of an error, so reference the data source rather than writing an ID by hand. Unlike `grafana_oncall_integration`, this attribute does not accept `\"null\"`: there is no filter for users who belong to no team.",
+              "type": "string"
+            },
             "users": {
+              "description": "Every matching OnCall user, with their ID, username (the Grafana login), email, and role. `teams` holds the IDs of the teams the user belongs to, which are the IDs the `grafana_oncall_team` data source returns.",
               "items": {
-                "type": "string"
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "role": {
+                    "type": "string"
+                  },
+                  "teams": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "username": {
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "additionalProperties": false
               },
               "type": "array"
             }
@@ -142,6 +175,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
