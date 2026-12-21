@@ -21,26 +21,31 @@
             "maxConnections": {
               "description": "The maximum number of connections that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.",
               "format": "int32",
+              "minimum": 0,
               "type": "integer"
             },
             "maxPendingRequests": {
               "description": "The maximum number of pending requests that a single Envoy instance allows to the Kubernetes Service; defaults to 1024.",
               "format": "int32",
+              "minimum": 0,
               "type": "integer"
             },
             "maxRequests": {
               "description": "The maximum parallel requests a single Envoy instance allows to the Kubernetes Service; defaults to 1024",
               "format": "int32",
+              "minimum": 0,
               "type": "integer"
             },
             "maxRetries": {
               "description": "The maximum number of parallel retries a single Envoy instance allows to the Kubernetes Service; defaults to 3.",
               "format": "int32",
+              "minimum": 0,
               "type": "integer"
             },
             "perHostMaxConnections": {
               "description": "PerHostMaxConnections is the maximum number of connections\nthat Envoy will allow to each individual host in a cluster.",
               "format": "int32",
+              "minimum": 0,
               "type": "integer"
             }
           },
@@ -48,7 +53,7 @@
           "additionalProperties": false
         },
         "loadBalancerPolicy": {
-          "description": "The policy for load balancing GRPC service requests. Note that the\n`Cookie` and `RequestHash` load balancing strategies cannot be used\nhere.",
+          "description": "The policy for load balancing service requests. Note that the\n`Cookie` and `RequestHash` load balancing strategies cannot be used\nhere for GRPC service requests.",
           "properties": {
             "requestHashPolicies": {
               "description": "RequestHashPolicies contains a list of hash policies to apply when the\n`RequestHash` load balancing strategy is chosen. If an element of the\nsupplied list of hash policies is invalid, it will be ignored. If the\nlist of hash policies is empty after validation, the load balancing\nstrategy will fall back to the default `RoundRobin`.",
@@ -108,8 +113,9 @@
           "additionalProperties": false
         },
         "protocol": {
-          "description": "Protocol may be used to specify (or override) the protocol used to reach this Service.\nValues may be h2 or h2c. If omitted, protocol-selection falls back on Service annotations.",
+          "description": "Protocol may be used to specify (or override) the protocol used to reach this Service.\nValues may be h2, h2c or http/1.1. If omitted, protocol-selection falls back on Service annotations.",
           "enum": [
+            "http/1.1",
             "h2",
             "h2c"
           ],
@@ -123,7 +129,7 @@
           "type": "string"
         },
         "services": {
-          "description": "Services specifies the set of Kubernetes Service resources that\nreceive GRPC extension API requests.\nIf no weights are specified for any of the entries in\nthis array, traffic will be spread evenly across all the\nservices.\nOtherwise, traffic is balanced proportionally to the\nWeight field in each entry.",
+          "description": "Services specifies the set of Kubernetes Service resources that\nreceive extension API requests.\nIf no weights are specified for any of the entries in\nthis array, traffic will be spread evenly across all the\nservices.\nOtherwise, traffic is balanced proportionally to the\nWeight field in each entry.",
           "items": {
             "description": "ExtensionServiceTarget defines an Kubernetes Service to target with\nextension service traffic.",
             "properties": {
@@ -141,6 +147,7 @@
               "weight": {
                 "description": "Weight defines proportion of traffic to balance to the Kubernetes Service.",
                 "format": "int32",
+                "minimum": 0,
                 "type": "integer"
               }
             },
@@ -189,11 +196,13 @@
               "description": "Key which is expected to be present in the 'subjectAltName' of the presented certificate.\nDeprecated: migrate to using the plural field subjectNames.",
               "maxLength": 250,
               "minLength": 1,
+              "pattern": "^[^\\x00\\r\\n]*$",
               "type": "string"
             },
             "subjectNames": {
               "description": "List of keys, of which at least one is expected to be present in the 'subjectAltName of the\npresented certificate.",
               "items": {
+                "pattern": "^[^\\x00\\r\\n]*$",
                 "type": "string"
               },
               "maxItems": 8,
