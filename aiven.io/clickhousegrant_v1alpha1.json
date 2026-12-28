@@ -1,5 +1,5 @@
 {
-  "description": "ClickhouseGrant is the Schema for the ClickhouseGrants API\nWarning: Due to the way ClickHouse operates, updating this resource first revokes the existing privileges.",
+  "description": "ClickhouseGrant is the Schema for the ClickhouseGrants API\nWarning: Due to the way ClickHouse operates, updating this resource revokes all its privileges, then grants the spec. Grantees lose even unchanged privileges until the update finishes, and if granting fails, until the next successful update.",
   "properties": {
     "apiVersion": {
       "description": "APIVersion defines the versioned schema of this representation of an object.\nServers should convert recognized schemas to the latest internal value, and\nmay reject unrecognized values.\nMore info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
@@ -35,7 +35,7 @@
           "additionalProperties": false
         },
         "privilegeGrants": {
-          "description": "Configuration to grant a privilege. Privileges not in the manifest are revoked. Existing privileges are retained; new ones are granted.",
+          "description": "Configuration to grant a privilege. Privileges not in the manifest are revoked.",
           "items": {
             "description": "PrivilegeGrant represents the privileges to be granted to users or roles.\n[See](https://clickhouse.com/docs/en/sql-reference/statements/grant#granting-privilege-syntax).",
             "properties": {
@@ -113,7 +113,7 @@
           ]
         },
         "roleGrants": {
-          "description": "Configuration to grant a role. Role grants not in the manifest are revoked. Existing role grants are retained; new ones are granted.",
+          "description": "Configuration to grant a role. Role grants not in the manifest are revoked.",
           "items": {
             "description": "RoleGrant represents the roles to be assigned to users or roles.\n[See](https://clickhouse.com/docs/en/sql-reference/statements/grant#assigning-role-syntax)",
             "properties": {
@@ -239,7 +239,7 @@
           "description": "The previous applied grants to revoke. Do not edit",
           "properties": {
             "privilegeGrants": {
-              "description": "Configuration to grant a privilege. Privileges not in the manifest are revoked. Existing privileges are retained; new ones are granted.",
+              "description": "Configuration to grant a privilege. Privileges not in the manifest are revoked.",
               "items": {
                 "description": "PrivilegeGrant represents the privileges to be granted to users or roles.\n[See](https://clickhouse.com/docs/en/sql-reference/statements/grant#granting-privilege-syntax).",
                 "properties": {
@@ -305,7 +305,7 @@
               "type": "array"
             },
             "roleGrants": {
-              "description": "Configuration to grant a role. Role grants not in the manifest are revoked. Existing role grants are retained; new ones are granted.",
+              "description": "Configuration to grant a role. Role grants not in the manifest are revoked.",
               "items": {
                 "description": "RoleGrant represents the roles to be assigned to users or roles.\n[See](https://clickhouse.com/docs/en/sql-reference/statements/grant#assigning-role-syntax)",
                 "properties": {
