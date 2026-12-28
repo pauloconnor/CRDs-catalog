@@ -22,7 +22,7 @@
               "items": {
                 "properties": {
                   "advancedOptions": {
-                    "description": "(Block List, Max: 1) Advanced Options for Alert Rules (see below for nested schema)\nAdvanced Options for Alert Rules",
+                    "description": "(Block List) Advanced Options for Alert Rules (see below for nested schema)\nAdvanced Options for Alert Rules",
                     "items": {
                       "properties": {
                         "minFailures": {
@@ -44,7 +44,7 @@
                           "type": "string"
                         },
                         "value": {
-                          "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                          "description": "(String) Templatable value\nTemplatable value",
                           "type": "string"
                         }
                       },
@@ -54,7 +54,7 @@
                     "type": "array"
                   },
                   "fastburn": {
-                    "description": "(Block List, Max: 1) Alerting Rules generated for Fast Burn alerts (see below for nested schema)\nAlerting Rules generated for Fast Burn alerts",
+                    "description": "(Block List) Alerting Rules generated for Fast Burn alerts (see below for nested schema)\nAlerting Rules generated for Fast Burn alerts",
                     "items": {
                       "properties": {
                         "annotation": {
@@ -66,7 +66,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -80,7 +80,7 @@
                           "items": {
                             "properties": {
                               "type": {
-                                "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
+                                "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
                                 "type": "string"
                               }
                             },
@@ -98,7 +98,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -122,7 +122,7 @@
                           "type": "string"
                         },
                         "value": {
-                          "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                          "description": "(String) Templatable value\nTemplatable value",
                           "type": "string"
                         }
                       },
@@ -132,7 +132,7 @@
                     "type": "array"
                   },
                   "slowburn": {
-                    "description": "(Block List, Max: 1) Alerting Rules generated for Slow Burn alerts (see below for nested schema)\nAlerting Rules generated for Slow Burn alerts",
+                    "description": "(Block List) Alerting Rules generated for Slow Burn alerts (see below for nested schema)\nAlerting Rules generated for Slow Burn alerts",
                     "items": {
                       "properties": {
                         "annotation": {
@@ -144,7 +144,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -158,7 +158,7 @@
                           "items": {
                             "properties": {
                               "type": {
-                                "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
+                                "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
                                 "type": "string"
                               }
                             },
@@ -176,7 +176,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -197,12 +197,16 @@
               },
               "type": "array"
             },
+            "customDashboardUid": {
+              "description": "down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and dashboard_url recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, - or _; omit the attribute entirely to use the generated dashboard.\nUID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboard_url` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.",
+              "type": "string"
+            },
             "description": {
-              "description": "text field that can provide more context to an SLO.\nDescription is a free-text field that can provide more context to an SLO.",
+              "description": "text field that can provide more context to an SLO. Maximum 1024 bytes.\nDescription is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.",
               "type": "string"
             },
             "destinationDatasource": {
-              "description": "(Block List, Min: 1, Max: 1) Destination Datasource sets the datasource defined for an SLO (see below for nested schema)\nDestination Datasource sets the datasource defined for an SLO",
+              "description": "(Block List) Required. Destination Datasource sets the datasource defined for an SLO. (see below for nested schema)\n**Required.** Destination Datasource sets the datasource defined for an SLO.",
               "items": {
                 "properties": {
                   "ref": {
@@ -303,8 +307,96 @@
               },
               "type": "array"
             },
+            "folderRef": {
+              "description": "Reference to a Folder in oss to populate folderUid.",
+              "properties": {
+                "name": {
+                  "description": "Name of the referenced object.",
+                  "type": "string"
+                },
+                "namespace": {
+                  "description": "Namespace of the referenced object",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for referencing.",
+                  "properties": {
+                    "resolution": {
+                      "default": "Required",
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ],
+                      "type": "string"
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            },
+            "folderSelector": {
+              "description": "Selector for a Folder in oss to populate folderUid.",
+              "properties": {
+                "matchControllerRef": {
+                  "description": "MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected.",
+                  "type": "boolean"
+                },
+                "matchLabels": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "MatchLabels ensures an object with matching labels is selected.",
+                  "type": "object"
+                },
+                "namespace": {
+                  "description": "Namespace for the selector",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for selection.",
+                  "properties": {
+                    "resolution": {
+                      "default": "Required",
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ],
+                      "type": "string"
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
             "folderUid": {
-              "description": "(String) UID for the SLO folder\nUID for the SLO folder",
+              "description": "empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.\nUID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.",
               "type": "string"
             },
             "label": {
@@ -316,7 +408,7 @@
                     "type": "string"
                   },
                   "value": {
-                    "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                    "description": "(String) Templatable value\nTemplatable value",
                     "type": "string"
                   }
                 },
@@ -326,15 +418,15 @@
               "type": "array"
             },
             "name": {
-              "description": "(String) Name should be a short description of your indicator. Consider names like \"API Availability\"\nName should be a short description of your indicator. Consider names like \"API Availability\"",
+              "description": "(String) Name should be a short description of your indicator. Consider names like \"API Availability\". Maximum 128 bytes.\nName should be a short description of your indicator. Consider names like \"API Availability\". Maximum 128 bytes.",
               "type": "string"
             },
             "objectives": {
-              "description": "(Block List, Min: 1) Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget. (see below for nested schema)\nOver each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.",
+              "description": "(Block List) Required. Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget. (see below for nested schema)\n**Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.",
               "items": {
                 "properties": {
                   "value": {
-                    "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nValue between 0 and 1. If the value of the query is above the objective, the SLO is met.",
+                    "description": "(String) Templatable value\nValue between 0 and 1. If the value of the query is above the objective, the SLO is met.",
                     "type": "number"
                   },
                   "window": {
@@ -348,15 +440,19 @@
               "type": "array"
             },
             "query": {
-              "description": "(Block List, Min: 1) Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nQuery describes the indicator that will be measured against the objective. Freeform Query types are currently supported.",
+              "description": "(Block List) Required. Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\n**Required.** Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported.",
               "items": {
                 "properties": {
                   "freeform": {
-                    "description": "(Block List, Max: 1) (see below for nested schema)",
+                    "description": "(Block List) Freeform query configuration. (see below for nested schema)\nFreeform query configuration.",
                     "items": {
                       "properties": {
                         "query": {
-                          "description": "(Block List, Min: 1) Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nFreeform Query Field - valid promQl",
+                          "description": "(Block List) Required. Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nFreeform Query Field - valid promQl",
+                          "type": "string"
+                        },
+                        "sourceDatasourceUid": {
+                          "description": "(String) Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.\nDatasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.",
                           "type": "string"
                         }
                       },
@@ -366,11 +462,11 @@
                     "type": "array"
                   },
                   "grafanaQueries": {
-                    "description": "(Block List, Max: 1) Array for holding a set of grafana queries (see below for nested schema)\nArray for holding a set of grafana queries",
+                    "description": "(Block List) Array for holding a set of grafana queries (see below for nested schema)\nArray for holding a set of grafana queries",
                     "items": {
                       "properties": {
                         "grafanaQueries": {
-                          "description": "(Block List, Max: 1) Array for holding a set of grafana queries (see below for nested schema)\nQuery Object - Array of Grafana Query JSON objects",
+                          "description": "(Block List) Array for holding a set of grafana queries (see below for nested schema)\nQuery Object - Array of Grafana Query JSON objects",
                           "type": "string"
                         }
                       },
@@ -380,7 +476,7 @@
                     "type": "array"
                   },
                   "ratio": {
-                    "description": "(Block List, Max: 1) (see below for nested schema)",
+                    "description": "(Block List) Ratio query configuration. (see below for nested schema)\nRatio query configuration.",
                     "items": {
                       "properties": {
                         "groupByLabels": {
@@ -389,6 +485,10 @@
                             "type": "string"
                           },
                           "type": "array"
+                        },
+                        "sourceDatasourceUid": {
+                          "description": "(String) Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.\nDatasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.",
+                          "type": "string"
                         },
                         "successMetric": {
                           "description": "(String) Counter metric for success events (numerator)\nCounter metric for success events (numerator)",
@@ -405,7 +505,7 @@
                     "type": "array"
                   },
                   "type": {
-                    "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nQuery type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"",
+                    "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nQuery type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"",
                     "type": "string"
                   }
                 },
@@ -415,11 +515,11 @@
               "type": "array"
             },
             "searchExpression": {
-              "description": "(String) The name of a search expression in Grafana Asserts. This is used in the SLO UI to open the Asserts RCA workbench and in alerts to link to the RCA workbench.\nThe name of a search expression in Grafana Asserts. This is used in the SLO UI to open the Asserts RCA workbench and in alerts to link to the RCA workbench.",
+              "description": "rate alert rules carry a workbench_troubleshoot_url annotation pointing at the matching entities. See predefined searches for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.\nA Knowledge Graph search expression scoping this SLO to a set of entities, for example \"shipping connected services\". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbench_troubleshoot_url` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.",
               "type": "string"
             },
             "uuid": {
-              "description": "(String) UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.\nUUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.",
+              "description": "z) and digits (0-9).\nUUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).",
               "type": "string"
             }
           },
@@ -434,7 +534,7 @@
               "items": {
                 "properties": {
                   "advancedOptions": {
-                    "description": "(Block List, Max: 1) Advanced Options for Alert Rules (see below for nested schema)\nAdvanced Options for Alert Rules",
+                    "description": "(Block List) Advanced Options for Alert Rules (see below for nested schema)\nAdvanced Options for Alert Rules",
                     "items": {
                       "properties": {
                         "minFailures": {
@@ -456,7 +556,7 @@
                           "type": "string"
                         },
                         "value": {
-                          "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                          "description": "(String) Templatable value\nTemplatable value",
                           "type": "string"
                         }
                       },
@@ -466,7 +566,7 @@
                     "type": "array"
                   },
                   "fastburn": {
-                    "description": "(Block List, Max: 1) Alerting Rules generated for Fast Burn alerts (see below for nested schema)\nAlerting Rules generated for Fast Burn alerts",
+                    "description": "(Block List) Alerting Rules generated for Fast Burn alerts (see below for nested schema)\nAlerting Rules generated for Fast Burn alerts",
                     "items": {
                       "properties": {
                         "annotation": {
@@ -478,7 +578,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -492,7 +592,7 @@
                           "items": {
                             "properties": {
                               "type": {
-                                "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
+                                "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
                                 "type": "string"
                               }
                             },
@@ -510,7 +610,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -534,7 +634,7 @@
                           "type": "string"
                         },
                         "value": {
-                          "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                          "description": "(String) Templatable value\nTemplatable value",
                           "type": "string"
                         }
                       },
@@ -544,7 +644,7 @@
                     "type": "array"
                   },
                   "slowburn": {
-                    "description": "(Block List, Max: 1) Alerting Rules generated for Slow Burn alerts (see below for nested schema)\nAlerting Rules generated for Slow Burn alerts",
+                    "description": "(Block List) Alerting Rules generated for Slow Burn alerts (see below for nested schema)\nAlerting Rules generated for Slow Burn alerts",
                     "items": {
                       "properties": {
                         "annotation": {
@@ -556,7 +656,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -570,7 +670,7 @@
                           "items": {
                             "properties": {
                               "type": {
-                                "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
+                                "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
                                 "type": "string"
                               }
                             },
@@ -588,7 +688,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -609,12 +709,16 @@
               },
               "type": "array"
             },
+            "customDashboardUid": {
+              "description": "down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and dashboard_url recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, - or _; omit the attribute entirely to use the generated dashboard.\nUID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboard_url` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.",
+              "type": "string"
+            },
             "description": {
-              "description": "text field that can provide more context to an SLO.\nDescription is a free-text field that can provide more context to an SLO.",
+              "description": "text field that can provide more context to an SLO. Maximum 1024 bytes.\nDescription is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.",
               "type": "string"
             },
             "destinationDatasource": {
-              "description": "(Block List, Min: 1, Max: 1) Destination Datasource sets the datasource defined for an SLO (see below for nested schema)\nDestination Datasource sets the datasource defined for an SLO",
+              "description": "(Block List) Required. Destination Datasource sets the datasource defined for an SLO. (see below for nested schema)\n**Required.** Destination Datasource sets the datasource defined for an SLO.",
               "items": {
                 "properties": {
                   "ref": {
@@ -715,8 +819,96 @@
               },
               "type": "array"
             },
+            "folderRef": {
+              "description": "Reference to a Folder in oss to populate folderUid.",
+              "properties": {
+                "name": {
+                  "description": "Name of the referenced object.",
+                  "type": "string"
+                },
+                "namespace": {
+                  "description": "Namespace of the referenced object",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for referencing.",
+                  "properties": {
+                    "resolution": {
+                      "default": "Required",
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ],
+                      "type": "string"
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "name"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            },
+            "folderSelector": {
+              "description": "Selector for a Folder in oss to populate folderUid.",
+              "properties": {
+                "matchControllerRef": {
+                  "description": "MatchControllerRef ensures an object with the same controller reference\nas the selecting object is selected.",
+                  "type": "boolean"
+                },
+                "matchLabels": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "description": "MatchLabels ensures an object with matching labels is selected.",
+                  "type": "object"
+                },
+                "namespace": {
+                  "description": "Namespace for the selector",
+                  "type": "string"
+                },
+                "policy": {
+                  "description": "Policies for selection.",
+                  "properties": {
+                    "resolution": {
+                      "default": "Required",
+                      "description": "Resolution specifies whether resolution of this reference is required.\nThe default is 'Required', which means the reconcile will fail if the\nreference cannot be resolved. 'Optional' means this reference will be\na no-op if it cannot be resolved.",
+                      "enum": [
+                        "Required",
+                        "Optional"
+                      ],
+                      "type": "string"
+                    },
+                    "resolve": {
+                      "description": "Resolve specifies when this reference should be resolved. The default\nis 'IfNotPresent', which will attempt to resolve the reference only when\nthe corresponding field is not present. Use 'Always' to resolve the\nreference on every reconcile.",
+                      "enum": [
+                        "Always",
+                        "IfNotPresent"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
             "folderUid": {
-              "description": "(String) UID for the SLO folder\nUID for the SLO folder",
+              "description": "empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.\nUID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.",
               "type": "string"
             },
             "label": {
@@ -728,7 +920,7 @@
                     "type": "string"
                   },
                   "value": {
-                    "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                    "description": "(String) Templatable value\nTemplatable value",
                     "type": "string"
                   }
                 },
@@ -738,15 +930,15 @@
               "type": "array"
             },
             "name": {
-              "description": "(String) Name should be a short description of your indicator. Consider names like \"API Availability\"\nName should be a short description of your indicator. Consider names like \"API Availability\"",
+              "description": "(String) Name should be a short description of your indicator. Consider names like \"API Availability\". Maximum 128 bytes.\nName should be a short description of your indicator. Consider names like \"API Availability\". Maximum 128 bytes.",
               "type": "string"
             },
             "objectives": {
-              "description": "(Block List, Min: 1) Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget. (see below for nested schema)\nOver each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.",
+              "description": "(Block List) Required. Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget. (see below for nested schema)\n**Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.",
               "items": {
                 "properties": {
                   "value": {
-                    "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nValue between 0 and 1. If the value of the query is above the objective, the SLO is met.",
+                    "description": "(String) Templatable value\nValue between 0 and 1. If the value of the query is above the objective, the SLO is met.",
                     "type": "number"
                   },
                   "window": {
@@ -760,15 +952,19 @@
               "type": "array"
             },
             "query": {
-              "description": "(Block List, Min: 1) Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nQuery describes the indicator that will be measured against the objective. Freeform Query types are currently supported.",
+              "description": "(Block List) Required. Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\n**Required.** Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported.",
               "items": {
                 "properties": {
                   "freeform": {
-                    "description": "(Block List, Max: 1) (see below for nested schema)",
+                    "description": "(Block List) Freeform query configuration. (see below for nested schema)\nFreeform query configuration.",
                     "items": {
                       "properties": {
                         "query": {
-                          "description": "(Block List, Min: 1) Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nFreeform Query Field - valid promQl",
+                          "description": "(Block List) Required. Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nFreeform Query Field - valid promQl",
+                          "type": "string"
+                        },
+                        "sourceDatasourceUid": {
+                          "description": "(String) Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.\nDatasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.",
                           "type": "string"
                         }
                       },
@@ -778,11 +974,11 @@
                     "type": "array"
                   },
                   "grafanaQueries": {
-                    "description": "(Block List, Max: 1) Array for holding a set of grafana queries (see below for nested schema)\nArray for holding a set of grafana queries",
+                    "description": "(Block List) Array for holding a set of grafana queries (see below for nested schema)\nArray for holding a set of grafana queries",
                     "items": {
                       "properties": {
                         "grafanaQueries": {
-                          "description": "(Block List, Max: 1) Array for holding a set of grafana queries (see below for nested schema)\nQuery Object - Array of Grafana Query JSON objects",
+                          "description": "(Block List) Array for holding a set of grafana queries (see below for nested schema)\nQuery Object - Array of Grafana Query JSON objects",
                           "type": "string"
                         }
                       },
@@ -792,7 +988,7 @@
                     "type": "array"
                   },
                   "ratio": {
-                    "description": "(Block List, Max: 1) (see below for nested schema)",
+                    "description": "(Block List) Ratio query configuration. (see below for nested schema)\nRatio query configuration.",
                     "items": {
                       "properties": {
                         "groupByLabels": {
@@ -801,6 +997,10 @@
                             "type": "string"
                           },
                           "type": "array"
+                        },
+                        "sourceDatasourceUid": {
+                          "description": "(String) Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.\nDatasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.",
+                          "type": "string"
                         },
                         "successMetric": {
                           "description": "(String) Counter metric for success events (numerator)\nCounter metric for success events (numerator)",
@@ -817,7 +1017,7 @@
                     "type": "array"
                   },
                   "type": {
-                    "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nQuery type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"",
+                    "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nQuery type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"",
                     "type": "string"
                   }
                 },
@@ -827,11 +1027,11 @@
               "type": "array"
             },
             "searchExpression": {
-              "description": "(String) The name of a search expression in Grafana Asserts. This is used in the SLO UI to open the Asserts RCA workbench and in alerts to link to the RCA workbench.\nThe name of a search expression in Grafana Asserts. This is used in the SLO UI to open the Asserts RCA workbench and in alerts to link to the RCA workbench.",
+              "description": "rate alert rules carry a workbench_troubleshoot_url annotation pointing at the matching entities. See predefined searches for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.\nA Knowledge Graph search expression scoping this SLO to a set of entities, for example \"shipping connected services\". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbench_troubleshoot_url` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.",
               "type": "string"
             },
             "uuid": {
-              "description": "(String) UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.\nUUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.",
+              "description": "z) and digits (0-9).\nUUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).",
               "type": "string"
             }
           },
@@ -905,20 +1105,8 @@
           "rule": "!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.description) || (has(self.initProvider) && has(self.initProvider.description))"
         },
         {
-          "message": "spec.forProvider.destinationDatasource is a required parameter",
-          "rule": "!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.destinationDatasource) || (has(self.initProvider) && has(self.initProvider.destinationDatasource))"
-        },
-        {
           "message": "spec.forProvider.name is a required parameter",
           "rule": "!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.name) || (has(self.initProvider) && has(self.initProvider.name))"
-        },
-        {
-          "message": "spec.forProvider.objectives is a required parameter",
-          "rule": "!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.objectives) || (has(self.initProvider) && has(self.initProvider.objectives))"
-        },
-        {
-          "message": "spec.forProvider.query is a required parameter",
-          "rule": "!('*' in self.managementPolicies || 'Create' in self.managementPolicies || 'Update' in self.managementPolicies) || has(self.forProvider.query) || (has(self.initProvider) && has(self.initProvider.query))"
         }
       ],
       "additionalProperties": false
@@ -933,7 +1121,7 @@
               "items": {
                 "properties": {
                   "advancedOptions": {
-                    "description": "(Block List, Max: 1) Advanced Options for Alert Rules (see below for nested schema)\nAdvanced Options for Alert Rules",
+                    "description": "(Block List) Advanced Options for Alert Rules (see below for nested schema)\nAdvanced Options for Alert Rules",
                     "items": {
                       "properties": {
                         "minFailures": {
@@ -955,7 +1143,7 @@
                           "type": "string"
                         },
                         "value": {
-                          "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                          "description": "(String) Templatable value\nTemplatable value",
                           "type": "string"
                         }
                       },
@@ -965,7 +1153,7 @@
                     "type": "array"
                   },
                   "fastburn": {
-                    "description": "(Block List, Max: 1) Alerting Rules generated for Fast Burn alerts (see below for nested schema)\nAlerting Rules generated for Fast Burn alerts",
+                    "description": "(Block List) Alerting Rules generated for Fast Burn alerts (see below for nested schema)\nAlerting Rules generated for Fast Burn alerts",
                     "items": {
                       "properties": {
                         "annotation": {
@@ -977,7 +1165,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -991,7 +1179,7 @@
                           "items": {
                             "properties": {
                               "type": {
-                                "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
+                                "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
                                 "type": "string"
                               }
                             },
@@ -1009,7 +1197,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -1033,7 +1221,7 @@
                           "type": "string"
                         },
                         "value": {
-                          "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                          "description": "(String) Templatable value\nTemplatable value",
                           "type": "string"
                         }
                       },
@@ -1043,7 +1231,7 @@
                     "type": "array"
                   },
                   "slowburn": {
-                    "description": "(Block List, Max: 1) Alerting Rules generated for Slow Burn alerts (see below for nested schema)\nAlerting Rules generated for Slow Burn alerts",
+                    "description": "(Block List) Alerting Rules generated for Slow Burn alerts (see below for nested schema)\nAlerting Rules generated for Slow Burn alerts",
                     "items": {
                       "properties": {
                         "annotation": {
@@ -1055,7 +1243,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -1069,7 +1257,7 @@
                           "items": {
                             "properties": {
                               "type": {
-                                "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
+                                "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nType of the alert enrichment. Currently only \"assistantInvestigation\" is supported.",
                                 "type": "string"
                               }
                             },
@@ -1087,7 +1275,7 @@
                                 "type": "string"
                               },
                               "value": {
-                                "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                                "description": "(String) Templatable value\nTemplatable value",
                                 "type": "string"
                               }
                             },
@@ -1108,12 +1296,16 @@
               },
               "type": "array"
             },
+            "customDashboardUid": {
+              "description": "down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and dashboard_url recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, - or _; omit the attribute entirely to use the generated dashboard.\nUID of an existing Grafana dashboard to use as this SLO's drill-down dashboard, instead of the dashboard the SLO operator generates. When set, the SLO's dashboard links, alert annotation URLs and `dashboard_url` recording rule label point at this dashboard. The dashboard is not created or managed by the SLO; the UID is only checked for format, not existence. Must be 1-40 characters of letters, numbers, `-` or `_`; omit the attribute entirely to use the generated dashboard.",
+              "type": "string"
+            },
             "description": {
-              "description": "text field that can provide more context to an SLO.\nDescription is a free-text field that can provide more context to an SLO.",
+              "description": "text field that can provide more context to an SLO. Maximum 1024 bytes.\nDescription is a free-text field that can provide more context to an SLO. Maximum 1024 bytes.",
               "type": "string"
             },
             "destinationDatasource": {
-              "description": "(Block List, Min: 1, Max: 1) Destination Datasource sets the datasource defined for an SLO (see below for nested schema)\nDestination Datasource sets the datasource defined for an SLO",
+              "description": "(Block List) Required. Destination Datasource sets the datasource defined for an SLO. (see below for nested schema)\n**Required.** Destination Datasource sets the datasource defined for an SLO.",
               "items": {
                 "properties": {
                   "uid": {
@@ -1127,11 +1319,10 @@
               "type": "array"
             },
             "folderUid": {
-              "description": "(String) UID for the SLO folder\nUID for the SLO folder",
+              "description": "empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.\nUID for the SLO folder. Must be non-empty if set; omit the attribute entirely to associate the SLO with the default Grafana SLO folder.",
               "type": "string"
             },
             "id": {
-              "description": "(String) The ID of this resource.",
               "type": "string"
             },
             "label": {
@@ -1143,7 +1334,7 @@
                     "type": "string"
                   },
                   "value": {
-                    "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nTemplatable value",
+                    "description": "(String) Templatable value\nTemplatable value",
                     "type": "string"
                   }
                 },
@@ -1153,15 +1344,15 @@
               "type": "array"
             },
             "name": {
-              "description": "(String) Name should be a short description of your indicator. Consider names like \"API Availability\"\nName should be a short description of your indicator. Consider names like \"API Availability\"",
+              "description": "(String) Name should be a short description of your indicator. Consider names like \"API Availability\". Maximum 128 bytes.\nName should be a short description of your indicator. Consider names like \"API Availability\". Maximum 128 bytes.",
               "type": "string"
             },
             "objectives": {
-              "description": "(Block List, Min: 1) Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget. (see below for nested schema)\nOver each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.",
+              "description": "(Block List) Required. Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget. (see below for nested schema)\n**Required.** Over each rolling time window, the remaining error budget will be calculated, and separate alerts can be generated for each time window based on the SLO burn rate or remaining error budget.",
               "items": {
                 "properties": {
                   "value": {
-                    "description": "(Number) Value between 0 and 1. If the value of the query is above the objective, the SLO is met.\nValue between 0 and 1. If the value of the query is above the objective, the SLO is met.",
+                    "description": "(String) Templatable value\nValue between 0 and 1. If the value of the query is above the objective, the SLO is met.",
                     "type": "number"
                   },
                   "window": {
@@ -1175,15 +1366,19 @@
               "type": "array"
             },
             "query": {
-              "description": "(Block List, Min: 1) Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nQuery describes the indicator that will be measured against the objective. Freeform Query types are currently supported.",
+              "description": "(Block List) Required. Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\n**Required.** Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported.",
               "items": {
                 "properties": {
                   "freeform": {
-                    "description": "(Block List, Max: 1) (see below for nested schema)",
+                    "description": "(Block List) Freeform query configuration. (see below for nested schema)\nFreeform query configuration.",
                     "items": {
                       "properties": {
                         "query": {
-                          "description": "(Block List, Min: 1) Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nFreeform Query Field - valid promQl",
+                          "description": "(Block List) Required. Query describes the indicator that will be measured against the objective. Freeform Query types are currently supported. (see below for nested schema)\nFreeform Query Field - valid promQl",
+                          "type": "string"
+                        },
+                        "sourceDatasourceUid": {
+                          "description": "(String) Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.\nDatasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.",
                           "type": "string"
                         }
                       },
@@ -1193,11 +1388,11 @@
                     "type": "array"
                   },
                   "grafanaQueries": {
-                    "description": "(Block List, Max: 1) Array for holding a set of grafana queries (see below for nested schema)\nArray for holding a set of grafana queries",
+                    "description": "(Block List) Array for holding a set of grafana queries (see below for nested schema)\nArray for holding a set of grafana queries",
                     "items": {
                       "properties": {
                         "grafanaQueries": {
-                          "description": "(Block List, Max: 1) Array for holding a set of grafana queries (see below for nested schema)\nQuery Object - Array of Grafana Query JSON objects",
+                          "description": "(Block List) Array for holding a set of grafana queries (see below for nested schema)\nQuery Object - Array of Grafana Query JSON objects",
                           "type": "string"
                         }
                       },
@@ -1207,7 +1402,7 @@
                     "type": "array"
                   },
                   "ratio": {
-                    "description": "(Block List, Max: 1) (see below for nested schema)",
+                    "description": "(Block List) Ratio query configuration. (see below for nested schema)\nRatio query configuration.",
                     "items": {
                       "properties": {
                         "groupByLabels": {
@@ -1216,6 +1411,10 @@
                             "type": "string"
                           },
                           "type": "array"
+                        },
+                        "sourceDatasourceUid": {
+                          "description": "(String) Datasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.\nDatasource UID the SLO query runs against. When empty, the query is run against the same datasource as the destination datasource.",
+                          "type": "string"
                         },
                         "successMetric": {
                           "description": "(String) Counter metric for success events (numerator)\nCounter metric for success events (numerator)",
@@ -1232,7 +1431,7 @@
                     "type": "array"
                   },
                   "type": {
-                    "description": "(String) Query type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"\nQuery type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"",
+                    "description": "(String) Type of the alert enrichment. Currently only \"assistantInvestigation\" is supported.\nQuery type must be one of: \"freeform\", \"query\", \"ratio\", \"grafana_queries\" or \"threshold\"",
                     "type": "string"
                   }
                 },
@@ -1242,11 +1441,11 @@
               "type": "array"
             },
             "searchExpression": {
-              "description": "(String) The name of a search expression in Grafana Asserts. This is used in the SLO UI to open the Asserts RCA workbench and in alerts to link to the RCA workbench.\nThe name of a search expression in Grafana Asserts. This is used in the SLO UI to open the Asserts RCA workbench and in alerts to link to the RCA workbench.",
+              "description": "rate alert rules carry a workbench_troubleshoot_url annotation pointing at the matching entities. See predefined searches for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.\nA Knowledge Graph search expression scoping this SLO to a set of entities, for example \"shipping connected services\". When set, the SLO links to the Asserts RCA workbench from the SLO list and performance pages, and generated burn-rate alert rules carry a `workbench_troubleshoot_url` annotation pointing at the matching entities. See [predefined searches](https://grafana.com/docs/grafana-cloud/platform/knowledge-graph/troubleshoot-infra-apps/explore-entity-graph/#use-predefined-searches) for the expression syntax. Must be non-empty if set; omit the attribute entirely to leave it unset.",
               "type": "string"
             },
             "uuid": {
-              "description": "(String) UUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.\nUUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API.",
+              "description": "z) and digits (0-9).\nUUID for the SLO. Custom UUIDs can be set. If not provided, a random UUID will be generated by the API. Custom UUIDs must be at most 21 characters and contain only lowercase letters (a-z) and digits (0-9).",
               "type": "string"
             }
           },
@@ -1299,6 +1498,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

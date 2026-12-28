@@ -54,7 +54,7 @@
               "type": "boolean"
             },
             "waitForReadinessTimeout": {
-              "description": "(String) How long to wait for readiness (if enabled). Defaults to 5m0s.\nHow long to wait for readiness (if enabled). Defaults to `5m0s`.",
+              "description": "(String) How long to wait for readiness (if enabled). Defaults to 10m0s.\nHow long to wait for readiness (if enabled). Defaults to `10m0s`.",
               "type": "string"
             }
           },
@@ -101,7 +101,7 @@
               "type": "boolean"
             },
             "waitForReadinessTimeout": {
-              "description": "(String) How long to wait for readiness (if enabled). Defaults to 5m0s.\nHow long to wait for readiness (if enabled). Defaults to `5m0s`.",
+              "description": "(String) How long to wait for readiness (if enabled). Defaults to 10m0s.\nHow long to wait for readiness (if enabled). Defaults to `10m0s`.",
               "type": "string"
             }
           },
@@ -186,6 +186,10 @@
       "properties": {
         "atProvider": {
           "properties": {
+            "alertmanagerAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.\nAllowlist API endpoint that returns the source IP addresses to allow for the Alertmanager instances.",
+              "type": "string"
+            },
             "alertmanagerIpAllowListCname": {
               "description": "separated list of CNAMEs that can be whitelisted to access the Alertmanager instances\nComma-separated list of CNAMEs that can be whitelisted to access the Alertmanager instances (Optional)",
               "type": "string"
@@ -206,6 +210,10 @@
               "description": "(Number) User ID of the Alertmanager instance configured for this stack.\nUser ID of the Alertmanager instance configured for this stack.",
               "type": "number"
             },
+            "cloudProviderUrl": {
+              "description": "(String) Base URL of the Cloud Provider API for this stack's cluster. This can be used with the cloud_provider_url provider config option to manage Cloud Provider resources for this stack.\nBase URL of the Cloud Provider API for this stack's cluster. This can be used with the `cloud_provider_url` provider config option to manage Cloud Provider resources for this stack.",
+              "type": "string"
+            },
             "clusterName": {
               "description": "(String) Name of the cluster where this stack resides.\nName of the cluster where this stack resides.",
               "type": "string"
@@ -214,12 +222,20 @@
               "description": "(String) Slug of the cluster where this stack resides.\nSlug of the cluster where this stack resides.",
               "type": "string"
             },
+            "connectionsApiUrl": {
+              "description": "(String) Base URL of the Connections API for this stack's cluster. This can be used with the connections_api_url provider config option to manage Connections resources for this stack.\nBase URL of the Connections API for this stack's cluster. This can be used with the `connections_api_url` provider config option to manage Connections resources for this stack.",
+              "type": "string"
+            },
             "deleteProtection": {
               "description": "(Boolean) Whether to enable delete protection for the stack, preventing accidental deletion. Defaults to true.\nWhether to enable delete protection for the stack, preventing accidental deletion. Defaults to `true`.",
               "type": "boolean"
             },
             "description": {
               "description": "(String) Description of stack.\nDescription of stack.",
+              "type": "string"
+            },
+            "fleetManagementAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.\nAllowlist API endpoint that returns the source IP addresses to allow for the Fleet Management instance.",
               "type": "string"
             },
             "fleetManagementName": {
@@ -240,6 +256,13 @@
               },
               "type": "array"
             },
+            "fleetManagementPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for Fleet Management (only for GCP stacks).\nGCP Private Service Connect domain names for Fleet Management (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "fleetManagementPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for Fleet Management when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -250,6 +273,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "fleetManagementPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for Fleet Management (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "fleetManagementPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)\nService Name for Fleet Management when using AWS PrivateLink (only for AWS stacks)",
@@ -267,8 +294,16 @@
               "description": "(Number) User ID of the Fleet Management instance configured for this stack.\nUser ID of the Fleet Management instance configured for this stack.",
               "type": "number"
             },
+            "grafanasAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the grafana instance.\nAllowlist API endpoint that returns the source IP addresses to allow for the grafana instance.",
+              "type": "string"
+            },
             "grafanasIpAllowListCname": {
               "description": "separated list of CNAMEs that can be whitelisted to access the grafana instance\nComma-separated list of CNAMEs that can be whitelisted to access the grafana instance (Optional)",
+              "type": "string"
+            },
+            "graphiteAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.\nAllowlist API endpoint that returns the source IP addresses to allow for the Graphite instance.",
               "type": "string"
             },
             "graphiteIpAllowListCname": {
@@ -293,6 +328,13 @@
               },
               "type": "array"
             },
+            "graphitePrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for Graphite (only for GCP stacks).\nGCP Private Service Connect domain names for Graphite (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "graphitePrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for Graphite when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for Graphite when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -303,6 +345,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "graphitePrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for Graphite (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "graphitePrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for Graphite when using AWS PrivateLink (only for AWS stacks)\nService Name for Graphite when using AWS PrivateLink (only for AWS stacks)",
@@ -336,6 +382,10 @@
               "type": "object",
               "x-kubernetes-map-type": "granular"
             },
+            "logsAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the Logs instance.\nAllowlist API endpoint that returns the source IP addresses to allow for the Logs instance.",
+              "type": "string"
+            },
             "logsIpAllowListCname": {
               "description": "separated list of CNAMEs that can be whitelisted to access the Logs instance\nComma-separated list of CNAMEs that can be whitelisted to access the Logs instance (Optional)",
               "type": "string"
@@ -358,6 +408,13 @@
               },
               "type": "array"
             },
+            "logsPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for Logs (only for GCP stacks).\nGCP Private Service Connect domain names for Logs (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "logsPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for Logs when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for Logs when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -368,6 +425,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "logsPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for Logs (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "logsPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for Logs when using AWS PrivateLink (only for AWS stacks)\nService Name for Logs when using AWS PrivateLink (only for AWS stacks)",
@@ -419,6 +480,13 @@
               },
               "type": "array"
             },
+            "otlpPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for OTLP (only for GCP stacks).\nGCP Private Service Connect domain names for OTLP (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "otlpPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for OTLP when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for OTLP when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -429,6 +497,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "otlpPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for OTLP (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "otlpPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for OTLP when using AWS PrivateLink (only for AWS stacks)\nService Name for OTLP when using AWS PrivateLink (only for AWS stacks)",
@@ -452,6 +524,13 @@
               },
               "type": "array"
             },
+            "pdcApiPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for PDC's API (only for GCP stacks).\nGCP Private Service Connect domain names for PDC's API (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "pdcApiPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for PDC's API when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -462,6 +541,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "pdcApiPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for PDC's API (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "pdcApiPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for PDC's API when using AWS PrivateLink (only for AWS stacks)\nService Name for PDC's API when using AWS PrivateLink (only for AWS stacks)",
@@ -481,6 +564,13 @@
               },
               "type": "array"
             },
+            "pdcGatewayPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).\nGCP Private Service Connect domain names for PDC's Gateway (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "pdcGatewayPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -492,8 +582,16 @@
               },
               "type": "array"
             },
+            "pdcGatewayPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for PDC's Gateway (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
+            },
             "pdcGatewayPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)\nService Name for PDC's Gateway when using AWS PrivateLink (only for AWS stacks)",
+              "type": "string"
+            },
+            "profilesAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.\nAllowlist API endpoint that returns the source IP addresses to allow for the Profiles instance.",
               "type": "string"
             },
             "profilesIpAllowListCname": {
@@ -518,6 +616,13 @@
               },
               "type": "array"
             },
+            "profilesPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for Profiles (only for GCP stacks).\nGCP Private Service Connect domain names for Profiles (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "profilesPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for Profiles when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for Profiles when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -528,6 +633,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "profilesPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for Profiles (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "profilesPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for Profiles when using AWS PrivateLink (only for AWS stacks)\nService Name for Profiles when using AWS PrivateLink (only for AWS stacks)",
@@ -544,6 +653,10 @@
             "profilesUserId": {
               "description": "(Number)",
               "type": "number"
+            },
+            "prometheusAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.\nAllowlist API endpoint that returns the source IP addresses to allow for the Prometheus instance.",
+              "type": "string"
             },
             "prometheusIpAllowListCname": {
               "description": "separated list of CNAMEs that can be whitelisted to access the Prometheus instance\nComma-separated list of CNAMEs that can be whitelisted to access the Prometheus instance (Optional)",
@@ -567,6 +680,13 @@
               },
               "type": "array"
             },
+            "prometheusPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for Prometheus (only for GCP stacks).\nGCP Private Service Connect domain names for Prometheus (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "prometheusPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for Prometheus when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -577,6 +697,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "prometheusPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for Prometheus (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "prometheusPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for Prometheus when using AWS PrivateLink (only for AWS stacks)\nService Name for Prometheus when using AWS PrivateLink (only for AWS stacks)",
@@ -610,8 +734,16 @@
               "description": "(String) Subdomain that the Grafana instance will be available at. Setting slug to <stack_slug> will make the instance available at https://<stack_slug>.grafana.net.\nSubdomain that the Grafana instance will be available at. Setting slug to `<stack_slug>` will make the instance available at `https://<stack_slug>.grafana.net`.",
               "type": "string"
             },
+            "smUrl": {
+              "description": "(String) Base URL of the Synthetic Monitoring API for this stack's region. This can be used with the sm_url provider config option. Note: Synthetic Monitoring requires activation either via the grafana_synthetic_monitoring_installation resource or manually in the Grafana Cloud UI before it can be used.\nBase URL of the Synthetic Monitoring API for this stack's region. This can be used with the `sm_url` provider config option. Note: Synthetic Monitoring requires activation either via the `grafana_synthetic_monitoring_installation` resource or manually in the Grafana Cloud UI before it can be used.",
+              "type": "string"
+            },
             "status": {
               "description": "(String) Status of the stack.\nStatus of the stack.",
+              "type": "string"
+            },
+            "tracesAllowlistUrl": {
+              "description": "(String) Allowlist API endpoint that returns the source IP addresses to allow for the Traces instance.\nAllowlist API endpoint that returns the source IP addresses to allow for the Traces instance.",
               "type": "string"
             },
             "tracesIpAllowListCname": {
@@ -636,6 +768,13 @@
               },
               "type": "array"
             },
+            "tracesPrivateConnectivityInfoDomainNames": {
+              "description": "(List of String) GCP Private Service Connect domain names for Traces (only for GCP stacks).\nGCP Private Service Connect domain names for Traces (only for GCP stacks).",
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
             "tracesPrivateConnectivityInfoPrivateDns": {
               "description": "(String) Private DNS for Traces when using AWS PrivateLink (only for AWS stacks)\nPrivate DNS for Traces when using AWS PrivateLink (only for AWS stacks)",
               "type": "string"
@@ -646,6 +785,10 @@
                 "type": "string"
               },
               "type": "array"
+            },
+            "tracesPrivateConnectivityInfoServiceAttachment": {
+              "description": "(String) GCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.\nGCP Private Service Connect service attachment URI for Traces (only for GCP stacks). Use it as the forwarding rule target.",
+              "type": "string"
             },
             "tracesPrivateConnectivityInfoServiceName": {
               "description": "(String) Service Name for Traces when using AWS PrivateLink (only for AWS stacks)\nService Name for Traces when using AWS PrivateLink (only for AWS stacks)",
@@ -672,7 +815,7 @@
               "type": "boolean"
             },
             "waitForReadinessTimeout": {
-              "description": "(String) How long to wait for readiness (if enabled). Defaults to 5m0s.\nHow long to wait for readiness (if enabled). Defaults to `5m0s`.",
+              "description": "(String) How long to wait for readiness (if enabled). Defaults to 10m0s.\nHow long to wait for readiness (if enabled). Defaults to `10m0s`.",
               "type": "string"
             }
           },
@@ -725,6 +868,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
