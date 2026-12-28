@@ -5719,6 +5719,10 @@ controlplane.cluster.x-k8s.io:
     filename: controlplane.cluster.x-k8s.io/awsmanagedcontrolplanetemplate_v1beta2.json
     kind: AWSManagedControlPlaneTemplate
     name: awsmanagedcontrolplanetemplate_v1beta2
+  - apiVersion: controlplane.cluster.x-k8s.io/v1beta2
+    filename: controlplane.cluster.x-k8s.io/arocontrolplane_v1beta2.json
+    kind: AROControlPlane
+    name: arocontrolplane_v1beta2
 core.cnrm.cloud.google.com:
   - apiVersion: core.cnrm.cloud.google.com/v1beta1
     filename: core.cnrm.cloud.google.com/configconnector_v1beta1.json
@@ -12381,6 +12385,14 @@ infrastructure.cluster.x-k8s.io:
     filename: infrastructure.cluster.x-k8s.io/azureasomanagedcontrolplanetemplate_v1beta1.json
     kind: AzureASOManagedControlPlaneTemplate
     name: azureasomanagedcontrolplanetemplate_v1beta1
+  - apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+    filename: infrastructure.cluster.x-k8s.io/aromachinepool_v1beta2.json
+    kind: AROMachinePool
+    name: aromachinepool_v1beta2
+  - apiVersion: infrastructure.cluster.x-k8s.io/v1beta2
+    filename: infrastructure.cluster.x-k8s.io/arocluster_v1beta2.json
+    kind: AROCluster
+    name: arocluster_v1beta2
 ingress.oraclecloud.com:
   - apiVersion: ingress.oraclecloud.com/v1beta1
     filename: ingress.oraclecloud.com/ingressclassparameters_v1beta1.json
