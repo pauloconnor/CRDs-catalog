@@ -189,6 +189,10 @@
               "description": "OwnerAccountID is the AWS Account ID of the account that owns the\nbackend AWS service API resource.",
               "type": "string"
             },
+            "partition": {
+              "description": "Partition is the AWS partition in which the resource exists or will exist",
+              "type": "string"
+            },
             "region": {
               "description": "Region is the AWS region in which the resource exists or will exist.",
               "type": "string"
@@ -214,6 +218,11 @@
               "message": {
                 "description": "A human readable message indicating details about the transition.",
                 "type": "string"
+              },
+              "observedGeneration": {
+                "description": "observedGeneration represents the .metadata.generation that the condition was set based upon.\nFor instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration\nis 9, the condition is out of date with respect to the current state of the instance.",
+                "format": "int64",
+                "type": "integer"
               },
               "reason": {
                 "description": "The reason for the condition's last transition.",
@@ -339,6 +348,23 @@
                   },
                   "desiredWeight": {
                     "type": "number"
+                  },
+                  "instancePools": {
+                    "items": {
+                      "description": "A summary of an instance pool for a production variant, including the instance\ntype and the current number of instances.",
+                      "properties": {
+                        "currentInstanceCount": {
+                          "format": "int64",
+                          "type": "integer"
+                        },
+                        "instanceType": {
+                          "type": "string"
+                        }
+                      },
+                      "type": "object",
+                      "additionalProperties": false
+                    },
+                    "type": "array"
                   },
                   "instanceType": {
                     "type": "string"
@@ -534,6 +560,23 @@
               },
               "desiredWeight": {
                 "type": "number"
+              },
+              "instancePools": {
+                "items": {
+                  "description": "A summary of an instance pool for a production variant, including the instance\ntype and the current number of instances.",
+                  "properties": {
+                    "currentInstanceCount": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "instanceType": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object",
+                  "additionalProperties": false
+                },
+                "type": "array"
               },
               "managedInstanceScaling": {
                 "description": "Settings that control the range in the number of instances that the endpoint\nprovisions as it scales up or down to accommodate traffic.",
