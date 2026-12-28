@@ -186,11 +186,37 @@
                           "type": "object",
                           "additionalProperties": false
                         },
+                        "serviceAccountRef": {
+                          "description": "ServiceAccountRef references a Kubernetes ServiceAccount whose token,\nobtained via the TokenRequest API, is used as the web identity token.\nOnly consulted when source is \"ServiceAccount\".",
+                          "properties": {
+                            "audience": {
+                              "default": "sts.amazonaws.com",
+                              "description": "Audience is the intended audience of the requested ServiceAccount token.\nIt must match the audience configured in the AWS IAM OIDC identity\nprovider's trust policy, and is \"sts.amazonaws.com\" by convention.",
+                              "type": "string"
+                            },
+                            "name": {
+                              "description": "Name of the ServiceAccount.",
+                              "minLength": 1,
+                              "type": "string"
+                            },
+                            "namespace": {
+                              "description": "Namespace of the ServiceAccount.\nRequired for ClusterProviderConfig. Must not be set for the\nnamespace-scoped ProviderConfig, whose own namespace is always used.",
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name"
+                          ],
+                          "type": "object",
+                          "additionalProperties": false
+                        },
                         "source": {
                           "description": "Source is the source of the web identity token.",
                           "enum": [
                             "Secret",
-                            "Filesystem"
+                            "Filesystem",
+                            "ServiceAccount"
                           ],
                           "type": "string"
                         }
@@ -199,6 +225,12 @@
                         "source"
                       ],
                       "type": "object",
+                      "x-kubernetes-validations": [
+                        {
+                          "message": "serviceAccountRef must be set if and only if source is 'ServiceAccount'",
+                          "rule": "(self.source == 'ServiceAccount') == has(self.serviceAccountRef)"
+                        }
+                      ],
                       "additionalProperties": false
                     }
                   },
@@ -207,6 +239,12 @@
                 }
               },
               "type": "object",
+              "x-kubernetes-validations": [
+                {
+                  "message": "the Upbound credential source does not support the ServiceAccount token source",
+                  "rule": "!has(self.webIdentity) || !has(self.webIdentity.tokenConfig) || self.webIdentity.tokenConfig.source != 'ServiceAccount'"
+                }
+              ],
               "additionalProperties": false
             },
             "webIdentity": {
@@ -261,11 +299,37 @@
                       "type": "object",
                       "additionalProperties": false
                     },
+                    "serviceAccountRef": {
+                      "description": "ServiceAccountRef references a Kubernetes ServiceAccount whose token,\nobtained via the TokenRequest API, is used as the web identity token.\nOnly consulted when source is \"ServiceAccount\".",
+                      "properties": {
+                        "audience": {
+                          "default": "sts.amazonaws.com",
+                          "description": "Audience is the intended audience of the requested ServiceAccount token.\nIt must match the audience configured in the AWS IAM OIDC identity\nprovider's trust policy, and is \"sts.amazonaws.com\" by convention.",
+                          "type": "string"
+                        },
+                        "name": {
+                          "description": "Name of the ServiceAccount.",
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "namespace": {
+                          "description": "Namespace of the ServiceAccount.\nRequired for ClusterProviderConfig. Must not be set for the\nnamespace-scoped ProviderConfig, whose own namespace is always used.",
+                          "minLength": 1,
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "type": "object",
+                      "additionalProperties": false
+                    },
                     "source": {
                       "description": "Source is the source of the web identity token.",
                       "enum": [
                         "Secret",
-                        "Filesystem"
+                        "Filesystem",
+                        "ServiceAccount"
                       ],
                       "type": "string"
                     }
@@ -274,6 +338,12 @@
                     "source"
                   ],
                   "type": "object",
+                  "x-kubernetes-validations": [
+                    {
+                      "message": "serviceAccountRef must be set if and only if source is 'ServiceAccount'",
+                      "rule": "(self.source == 'ServiceAccount') == has(self.serviceAccountRef)"
+                    }
+                  ],
                   "additionalProperties": false
                 }
               },
@@ -378,6 +448,52 @@
           "type": "object",
           "additionalProperties": false
         },
+        "reconciliationPolicy": {
+          "description": "ReconciliationPolicy configures how a managed resource is reconciled.\nIt currently allows overriding the controller's failure rate limiter\nparameters on a per-resource basis via ExponentialFailureRateLimiter.",
+          "properties": {
+            "exponentialFailureRateLimiter": {
+              "description": "ExponentialFailureRateLimiter, when set, overrides the parameters of the\nexponential failure rate limiter used to schedule retries for the\nmanaged resource that this policy applies to.",
+              "properties": {
+                "baseDelay": {
+                  "description": "BaseDelay is the initial delay between retries.",
+                  "type": "string",
+                  "x-kubernetes-validations": [
+                    {
+                      "message": "baseDelay must be at least 1s",
+                      "rule": "duration(self) >= duration('1s')"
+                    }
+                  ]
+                },
+                "maxDelay": {
+                  "description": "MaxDelay is the maximum delay between retries.",
+                  "type": "string",
+                  "x-kubernetes-validations": [
+                    {
+                      "message": "maxDelay must be at least 60s",
+                      "rule": "duration(self) >= duration('60s')"
+                    }
+                  ]
+                }
+              },
+              "type": "object",
+              "x-kubernetes-validations": [
+                {
+                  "message": "maxDelay must be greater than or equal to baseDelay",
+                  "rule": "!has(self.maxDelay) || !has(self.baseDelay) || duration(self.maxDelay) >= duration(self.baseDelay)"
+                }
+              ],
+              "additionalProperties": false
+            }
+          },
+          "type": "object",
+          "x-kubernetes-validations": [
+            {
+              "message": "when maxDelay is omitted it defaults to 60s; baseDelay must be <= 60s",
+              "rule": "!has(self.exponentialFailureRateLimiter) || !has(self.exponentialFailureRateLimiter.baseDelay) || has(self.exponentialFailureRateLimiter.maxDelay) || duration(self.exponentialFailureRateLimiter.baseDelay) <= duration('60s')"
+            }
+          ],
+          "additionalProperties": false
+        },
         "s3_use_path_style": {
           "description": "Whether to enable the request to use path-style addressing, i.e., https://s3.amazonaws.com/BUCKET/KEY.",
           "type": "boolean"
@@ -403,6 +519,12 @@
         "credentials"
       ],
       "type": "object",
+      "x-kubernetes-validations": [
+        {
+          "message": "serviceAccountRef.namespace is required on a ClusterProviderConfig",
+          "rule": "!has(self.credentials.webIdentity) || !has(self.credentials.webIdentity.tokenConfig) || !has(self.credentials.webIdentity.tokenConfig.serviceAccountRef) || has(self.credentials.webIdentity.tokenConfig.serviceAccountRef.__namespace__)"
+        }
+      ],
       "additionalProperties": false
     },
     "status": {
