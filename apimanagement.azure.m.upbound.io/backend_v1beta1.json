@@ -113,7 +113,7 @@
               "description": "A circuit_breaker_rule block as documented below.",
               "properties": {
                 "acceptRetryAfterEnabled": {
-                  "description": "Specifies whether the circuit breaker should honor Retry-After requests. Defaults to false.",
+                  "description": "Specifies whether the circuit breaker should honour Retry-After requests. Defaults to false.",
                   "type": "boolean"
                 },
                 "failureCondition": {
@@ -173,7 +173,7 @@
               "additionalProperties": false
             },
             "credentials": {
-              "description": "A credentials block as documented below.",
+              "description": "A credentials block as defined below.",
               "properties": {
                 "authorization": {
                   "description": "An authorization block as defined below.",
@@ -226,7 +226,7 @@
               "type": "string"
             },
             "proxy": {
-              "description": "A proxy block as documented below.",
+              "description": "A proxy block as defined below.",
               "properties": {
                 "passwordSecretRef": {
                   "description": "The password to connect to the proxy server.",
@@ -355,7 +355,7 @@
               "type": "string"
             },
             "serviceFabricCluster": {
-              "description": "A service_fabric_cluster block as documented below.",
+              "description": "A service_fabric_cluster block as defined below.",
               "properties": {
                 "clientCertificateId": {
                   "description": "The client certificate resource id for the management endpoint.",
@@ -386,7 +386,7 @@
                   "x-kubernetes-list-type": "set"
                 },
                 "serverX509Name": {
-                  "description": "One or more server_x509_name blocks as documented below.",
+                  "description": "One or more server_x509_name blocks as defined below.",
                   "items": {
                     "properties": {
                       "issuerCertificateThumbprint": {
@@ -412,7 +412,7 @@
               "type": "string"
             },
             "tls": {
-              "description": "A tls block as documented below.",
+              "description": "A tls block as defined below.",
               "properties": {
                 "validateCertificateChain": {
                   "description": "Flag indicating whether SSL certificate chain validation should be done when using self-signed certificates for the backend host.",
@@ -441,7 +441,7 @@
               "description": "A circuit_breaker_rule block as documented below.",
               "properties": {
                 "acceptRetryAfterEnabled": {
-                  "description": "Specifies whether the circuit breaker should honor Retry-After requests. Defaults to false.",
+                  "description": "Specifies whether the circuit breaker should honour Retry-After requests. Defaults to false.",
                   "type": "boolean"
                 },
                 "failureCondition": {
@@ -501,7 +501,7 @@
               "additionalProperties": false
             },
             "credentials": {
-              "description": "A credentials block as documented below.",
+              "description": "A credentials block as defined below.",
               "properties": {
                 "authorization": {
                   "description": "An authorization block as defined below.",
@@ -554,7 +554,7 @@
               "type": "string"
             },
             "proxy": {
-              "description": "A proxy block as documented below.",
+              "description": "A proxy block as defined below.",
               "properties": {
                 "passwordSecretRef": {
                   "description": "The password to connect to the proxy server.",
@@ -591,7 +591,7 @@
               "type": "string"
             },
             "serviceFabricCluster": {
-              "description": "A service_fabric_cluster block as documented below.",
+              "description": "A service_fabric_cluster block as defined below.",
               "properties": {
                 "clientCertificateId": {
                   "description": "The client certificate resource id for the management endpoint.",
@@ -622,7 +622,7 @@
                   "x-kubernetes-list-type": "set"
                 },
                 "serverX509Name": {
-                  "description": "One or more server_x509_name blocks as documented below.",
+                  "description": "One or more server_x509_name blocks as defined below.",
                   "items": {
                     "properties": {
                       "issuerCertificateThumbprint": {
@@ -648,7 +648,7 @@
               "type": "string"
             },
             "tls": {
-              "description": "A tls block as documented below.",
+              "description": "A tls block as defined below.",
               "properties": {
                 "validateCertificateChain": {
                   "description": "Flag indicating whether SSL certificate chain validation should be done when using self-signed certificates for the backend host.",
@@ -756,7 +756,7 @@
               "description": "A circuit_breaker_rule block as documented below.",
               "properties": {
                 "acceptRetryAfterEnabled": {
-                  "description": "Specifies whether the circuit breaker should honor Retry-After requests. Defaults to false.",
+                  "description": "Specifies whether the circuit breaker should honour Retry-After requests. Defaults to false.",
                   "type": "boolean"
                 },
                 "failureCondition": {
@@ -816,7 +816,7 @@
               "additionalProperties": false
             },
             "credentials": {
-              "description": "A credentials block as documented below.",
+              "description": "A credentials block as defined below.",
               "properties": {
                 "authorization": {
                   "description": "An authorization block as defined below.",
@@ -873,7 +873,7 @@
               "type": "string"
             },
             "proxy": {
-              "description": "A proxy block as documented below.",
+              "description": "A proxy block as defined below.",
               "properties": {
                 "url": {
                   "description": "The URL of the proxy server.",
@@ -896,7 +896,7 @@
               "type": "string"
             },
             "serviceFabricCluster": {
-              "description": "A service_fabric_cluster block as documented below.",
+              "description": "A service_fabric_cluster block as defined below.",
               "properties": {
                 "clientCertificateId": {
                   "description": "The client certificate resource id for the management endpoint.",
@@ -927,7 +927,7 @@
                   "x-kubernetes-list-type": "set"
                 },
                 "serverX509Name": {
-                  "description": "One or more server_x509_name blocks as documented below.",
+                  "description": "One or more server_x509_name blocks as defined below.",
                   "items": {
                     "properties": {
                       "issuerCertificateThumbprint": {
@@ -953,7 +953,7 @@
               "type": "string"
             },
             "tls": {
-              "description": "A tls block as documented below.",
+              "description": "A tls block as defined below.",
               "properties": {
                 "validateCertificateChain": {
                   "description": "Flag indicating whether SSL certificate chain validation should be done when using self-signed certificates for the backend host.",
@@ -1021,6 +1021,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

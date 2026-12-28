@@ -164,6 +164,10 @@
               "type": "object",
               "additionalProperties": false
             },
+            "spilloverDeploymentName": {
+              "description": "The name of the deployment that should serve requests when this deployment would have otherwise been throttled due to reaching its throughput limit.",
+              "type": "string"
+            },
             "versionUpgradeOption": {
               "description": "Deployment model version upgrade option. Possible values are OnceNewDefaultVersionAvailable, OnceCurrentVersionExpired, and NoAutoUpgrade. Defaults to OnceNewDefaultVersionAvailable.",
               "type": "string"
@@ -228,6 +232,10 @@
               },
               "type": "object",
               "additionalProperties": false
+            },
+            "spilloverDeploymentName": {
+              "description": "The name of the deployment that should serve requests when this deployment would have otherwise been throttled due to reaching its throughput limit.",
+              "type": "string"
             },
             "versionUpgradeOption": {
               "description": "Deployment model version upgrade option. Possible values are OnceNewDefaultVersionAvailable, OnceCurrentVersionExpired, and NoAutoUpgrade. Defaults to OnceNewDefaultVersionAvailable.",
@@ -400,6 +408,10 @@
               "type": "object",
               "additionalProperties": false
             },
+            "spilloverDeploymentName": {
+              "description": "The name of the deployment that should serve requests when this deployment would have otherwise been throttled due to reaching its throughput limit.",
+              "type": "string"
+            },
             "versionUpgradeOption": {
               "description": "Deployment model version upgrade option. Possible values are OnceNewDefaultVersionAvailable, OnceCurrentVersionExpired, and NoAutoUpgrade. Defaults to OnceNewDefaultVersionAvailable.",
               "type": "string"
@@ -454,6 +466,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

@@ -395,7 +395,7 @@
                     "description": "A tcp_configuration block as defined below.",
                     "properties": {
                       "destinationPortBehavior": {
-                        "description": "The destination port behavior for the TCP connection. Possible values are None and ListenIfAvailable.",
+                        "description": "The destination port behaviour for the TCP connection. Possible values are None and ListenIfAvailable.",
                         "type": "string"
                       },
                       "port": {
@@ -755,7 +755,7 @@
                     "description": "A tcp_configuration block as defined below.",
                     "properties": {
                       "destinationPortBehavior": {
-                        "description": "The destination port behavior for the TCP connection. Possible values are None and ListenIfAvailable.",
+                        "description": "The destination port behaviour for the TCP connection. Possible values are None and ListenIfAvailable.",
                         "type": "string"
                       },
                       "port": {
@@ -1114,7 +1114,7 @@
                     "description": "A tcp_configuration block as defined below.",
                     "properties": {
                       "destinationPortBehavior": {
-                        "description": "The destination port behavior for the TCP connection. Possible values are None and ListenIfAvailable.",
+                        "description": "The destination port behaviour for the TCP connection. Possible values are None and ListenIfAvailable.",
                         "type": "string"
                       },
                       "port": {
@@ -1231,6 +1231,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

@@ -27,11 +27,11 @@
         "forProvider": {
           "properties": {
             "condition": {
-              "description": "The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.",
+              "description": "The condition that limits the resources that the role can be assigned to.",
               "type": "string"
             },
             "conditionVersion": {
-              "description": "The version of the condition. Possible values are 1.0 or 2.0. Changing this forces a new resource to be created.",
+              "description": "The version of the condition. Possible values are 1.0 or 2.0.",
               "type": "string"
             },
             "delegatedManagedIdentityResourceId": {
@@ -39,11 +39,11 @@
               "type": "string"
             },
             "description": {
-              "description": "The description for this Role Assignment. Changing this forces a new resource to be created.",
+              "description": "The description for this Role Assignment.",
               "type": "string"
             },
             "name": {
-              "description": "A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.",
+              "description": "The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.",
               "type": "string"
             },
             "principalId": {
@@ -158,11 +158,11 @@
           "description": "THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler.",
           "properties": {
             "condition": {
-              "description": "The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.",
+              "description": "The condition that limits the resources that the role can be assigned to.",
               "type": "string"
             },
             "conditionVersion": {
-              "description": "The version of the condition. Possible values are 1.0 or 2.0. Changing this forces a new resource to be created.",
+              "description": "The version of the condition. Possible values are 1.0 or 2.0.",
               "type": "string"
             },
             "delegatedManagedIdentityResourceId": {
@@ -170,11 +170,11 @@
               "type": "string"
             },
             "description": {
-              "description": "The description for this Role Assignment. Changing this forces a new resource to be created.",
+              "description": "The description for this Role Assignment.",
               "type": "string"
             },
             "name": {
-              "description": "A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.",
+              "description": "The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.",
               "type": "string"
             },
             "principalId": {
@@ -387,11 +387,11 @@
         "atProvider": {
           "properties": {
             "condition": {
-              "description": "The condition that limits the resources that the role can be assigned to. Changing this forces a new resource to be created.",
+              "description": "The condition that limits the resources that the role can be assigned to.",
               "type": "string"
             },
             "conditionVersion": {
-              "description": "The version of the condition. Possible values are 1.0 or 2.0. Changing this forces a new resource to be created.",
+              "description": "The version of the condition. Possible values are 1.0 or 2.0.",
               "type": "string"
             },
             "delegatedManagedIdentityResourceId": {
@@ -399,7 +399,7 @@
               "type": "string"
             },
             "description": {
-              "description": "The description for this Role Assignment. Changing this forces a new resource to be created.",
+              "description": "The description for this Role Assignment.",
               "type": "string"
             },
             "id": {
@@ -407,7 +407,7 @@
               "type": "string"
             },
             "name": {
-              "description": "A unique UUID/GUID for this Role Assignment - one will be generated if not specified. Changing this forces a new resource to be created.",
+              "description": "The UUID for this Role Assignment. If omitted, a UUID will be generated. Changing this forces a new resource to be created.",
               "type": "string"
             },
             "principalId": {
@@ -484,6 +484,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
