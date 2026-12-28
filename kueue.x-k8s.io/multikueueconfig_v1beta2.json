@@ -16,15 +16,29 @@
       "description": "spec is the specification of the MultiKueueConfig.",
       "properties": {
         "clusters": {
-          "description": "clusters is a list of MultiKueueClusters names where the workloads from the ClusterQueue should be distributed.",
+          "description": "clusters is a list of MultiKueueClusters names where the workloads from the ClusterQueue should be distributed.\nThe order of the list is significant: the Incremental dispatcher nominates clusters\nfollowing this order, so the most preferred clusters should be listed first.",
           "items": {
             "maxLength": 256,
             "type": "string"
           },
-          "maxItems": 20,
+          "maxItems": 50,
           "minItems": 1,
           "type": "array",
-          "x-kubernetes-list-type": "set"
+          "x-kubernetes-list-type": "atomic",
+          "x-kubernetes-validations": [
+            {
+              "message": "must be unique",
+              "rule": "size(self.filter(i, size(self.filter(j, j == i)) > 1)) == 0"
+            }
+          ]
+        },
+        "quotaManagement": {
+          "description": "quotaManagement is deprecated and ignored since v0.21.\nTo sum the quotas of the worker ClusterQueues into the manager ClusterQueue,\nuse a CapacityProvider with a MultiKueueCapacityProviderConfig.\nThe field is removed in the next API version.\n\nDeprecated: Kueue ignores this field.",
+          "enum": [
+            "Manual",
+            "Automated"
+          ],
+          "type": "string"
         }
       },
       "required": [
