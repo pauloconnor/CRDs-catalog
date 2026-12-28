@@ -33,7 +33,7 @@
               "type": "string"
             },
             "ipConfiguration": {
-              "description": "An ip_configuration block as documented below.",
+              "description": "An ip_configuration block as defined below.",
               "items": {
                 "properties": {
                   "name": {
@@ -235,7 +235,7 @@
               "type": "string"
             },
             "managementIpConfiguration": {
-              "description": "A management_ip_configuration block as documented below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
+              "description": "A management_ip_configuration block as defined below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
               "properties": {
                 "name": {
                   "description": "Specifies the name of the IP Configuration.",
@@ -462,7 +462,7 @@
               "type": "string"
             },
             "virtualHub": {
-              "description": "A virtual_hub block as documented below.",
+              "description": "A virtual_hub block as defined below.",
               "properties": {
                 "publicIpCount": {
                   "description": "Specifies the number of public IPs to assign to the Firewall. Defaults to 1.",
@@ -507,7 +507,7 @@
               "type": "string"
             },
             "ipConfiguration": {
-              "description": "An ip_configuration block as documented below.",
+              "description": "An ip_configuration block as defined below.",
               "items": {
                 "properties": {
                   "name": {
@@ -709,7 +709,7 @@
               "type": "string"
             },
             "managementIpConfiguration": {
-              "description": "A management_ip_configuration block as documented below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
+              "description": "A management_ip_configuration block as defined below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
               "properties": {
                 "name": {
                   "description": "Specifies the name of the IP Configuration.",
@@ -844,7 +844,7 @@
               "type": "string"
             },
             "virtualHub": {
-              "description": "A virtual_hub block as documented below.",
+              "description": "A virtual_hub block as defined below.",
               "properties": {
                 "publicIpCount": {
                   "description": "Specifies the number of public IPs to assign to the Firewall. Defaults to 1.",
@@ -972,7 +972,7 @@
               "type": "string"
             },
             "ipConfiguration": {
-              "description": "An ip_configuration block as documented below.",
+              "description": "An ip_configuration block as defined below.",
               "items": {
                 "properties": {
                   "name": {
@@ -1002,7 +1002,7 @@
               "type": "string"
             },
             "managementIpConfiguration": {
-              "description": "A management_ip_configuration block as documented below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
+              "description": "A management_ip_configuration block as defined below, which allows force-tunnelling of traffic to be performed by the firewall. Adding or removing this block or changing the subnet_id in an existing block forces a new resource to be created. Changing this forces a new resource to be created.",
               "properties": {
                 "name": {
                   "description": "Specifies the name of the IP Configuration.",
@@ -1057,7 +1057,7 @@
               "type": "string"
             },
             "virtualHub": {
-              "description": "A virtual_hub block as documented below.",
+              "description": "A virtual_hub block as defined below.",
               "properties": {
                 "privateIpAddress": {
                   "description": "The private IP address associated with the Firewall.",
@@ -1140,6 +1140,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

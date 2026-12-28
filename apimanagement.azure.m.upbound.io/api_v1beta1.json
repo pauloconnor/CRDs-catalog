@@ -114,7 +114,7 @@
               "type": "string"
             },
             "contact": {
-              "description": "A contact block as documented below.",
+              "description": "A contact block as defined below.",
               "properties": {
                 "email": {
                   "description": "The email address of the contact person/organization.",
@@ -141,7 +141,7 @@
               "type": "string"
             },
             "import": {
-              "description": "A import block as documented below.",
+              "description": "A import block as defined below.",
               "properties": {
                 "contentFormat": {
                   "description": "The format of the content from which the API Definition should be imported. Possible values are: openapi, openapi+json, openapi+json-link, openapi-link, swagger-json, swagger-link-json, wadl-link-json, wadl-xml, wsdl and wsdl-link.",
@@ -171,7 +171,7 @@
               "additionalProperties": false
             },
             "license": {
-              "description": "A license block as documented below.",
+              "description": "A license block as defined below.",
               "properties": {
                 "name": {
                   "description": "The name of the license .",
@@ -186,7 +186,7 @@
               "additionalProperties": false
             },
             "oauth2Authorization": {
-              "description": "An oauth2_authorization block as documented below.",
+              "description": "An oauth2_authorization block as defined below.",
               "properties": {
                 "authorizationServerName": {
                   "description": "OAuth authorization server identifier. The name of an OAuth2 Authorization Server.",
@@ -201,7 +201,7 @@
               "additionalProperties": false
             },
             "openidAuthentication": {
-              "description": "An openid_authentication block as documented below.",
+              "description": "An openid_authentication block as defined below.",
               "properties": {
                 "bearerTokenSendingMethods": {
                   "description": "How to send token to the server. A list of zero or more methods. Valid values are authorizationHeader and query.",
@@ -340,7 +340,7 @@
               "type": "string"
             },
             "subscriptionKeyParameterNames": {
-              "description": "A subscription_key_parameter_names block as documented below.",
+              "description": "A subscription_key_parameter_names block as defined below.",
               "properties": {
                 "header": {
                   "description": "The name of the HTTP Header which should be used for the Subscription Key.",
@@ -389,7 +389,7 @@
               "type": "string"
             },
             "contact": {
-              "description": "A contact block as documented below.",
+              "description": "A contact block as defined below.",
               "properties": {
                 "email": {
                   "description": "The email address of the contact person/organization.",
@@ -416,7 +416,7 @@
               "type": "string"
             },
             "import": {
-              "description": "A import block as documented below.",
+              "description": "A import block as defined below.",
               "properties": {
                 "contentFormat": {
                   "description": "The format of the content from which the API Definition should be imported. Possible values are: openapi, openapi+json, openapi+json-link, openapi-link, swagger-json, swagger-link-json, wadl-link-json, wadl-xml, wsdl and wsdl-link.",
@@ -446,7 +446,7 @@
               "additionalProperties": false
             },
             "license": {
-              "description": "A license block as documented below.",
+              "description": "A license block as defined below.",
               "properties": {
                 "name": {
                   "description": "The name of the license .",
@@ -461,7 +461,7 @@
               "additionalProperties": false
             },
             "oauth2Authorization": {
-              "description": "An oauth2_authorization block as documented below.",
+              "description": "An oauth2_authorization block as defined below.",
               "properties": {
                 "authorizationServerName": {
                   "description": "OAuth authorization server identifier. The name of an OAuth2 Authorization Server.",
@@ -476,7 +476,7 @@
               "additionalProperties": false
             },
             "openidAuthentication": {
-              "description": "An openid_authentication block as documented below.",
+              "description": "An openid_authentication block as defined below.",
               "properties": {
                 "bearerTokenSendingMethods": {
                   "description": "How to send token to the server. A list of zero or more methods. Valid values are authorizationHeader and query.",
@@ -519,7 +519,7 @@
               "type": "string"
             },
             "subscriptionKeyParameterNames": {
-              "description": "A subscription_key_parameter_names block as documented below.",
+              "description": "A subscription_key_parameter_names block as defined below.",
               "properties": {
                 "header": {
                   "description": "The name of the HTTP Header which should be used for the Subscription Key.",
@@ -634,7 +634,7 @@
               "type": "string"
             },
             "contact": {
-              "description": "A contact block as documented below.",
+              "description": "A contact block as defined below.",
               "properties": {
                 "email": {
                   "description": "The email address of the contact person/organization.",
@@ -665,7 +665,7 @@
               "type": "string"
             },
             "import": {
-              "description": "A import block as documented below.",
+              "description": "A import block as defined below.",
               "properties": {
                 "contentFormat": {
                   "description": "The format of the content from which the API Definition should be imported. Possible values are: openapi, openapi+json, openapi+json-link, openapi-link, swagger-json, swagger-link-json, wadl-link-json, wadl-xml, wsdl and wsdl-link.",
@@ -703,7 +703,7 @@
               "type": "boolean"
             },
             "license": {
-              "description": "A license block as documented below.",
+              "description": "A license block as defined below.",
               "properties": {
                 "name": {
                   "description": "The name of the license .",
@@ -718,7 +718,7 @@
               "additionalProperties": false
             },
             "oauth2Authorization": {
-              "description": "An oauth2_authorization block as documented below.",
+              "description": "An oauth2_authorization block as defined below.",
               "properties": {
                 "authorizationServerName": {
                   "description": "OAuth authorization server identifier. The name of an OAuth2 Authorization Server.",
@@ -733,7 +733,7 @@
               "additionalProperties": false
             },
             "openidAuthentication": {
-              "description": "An openid_authentication block as documented below.",
+              "description": "An openid_authentication block as defined below.",
               "properties": {
                 "bearerTokenSendingMethods": {
                   "description": "How to send token to the server. A list of zero or more methods. Valid values are authorizationHeader and query.",
@@ -784,7 +784,7 @@
               "type": "string"
             },
             "subscriptionKeyParameterNames": {
-              "description": "A subscription_key_parameter_names block as documented below.",
+              "description": "A subscription_key_parameter_names block as defined below.",
               "properties": {
                 "header": {
                   "description": "The name of the HTTP Header which should be used for the Subscription Key.",
@@ -868,6 +868,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",

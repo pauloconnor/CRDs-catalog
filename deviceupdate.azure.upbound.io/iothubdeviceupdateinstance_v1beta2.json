@@ -111,7 +111,7 @@
               "additionalProperties": false
             },
             "diagnosticEnabled": {
-              "description": "Whether the diagnostic log collection is enabled. Possible values are true and false. Defaults to false.",
+              "description": "Whether the diagnostic log collection is enabled. Defaults to false.",
               "type": "boolean"
             },
             "diagnosticStorageAccount": {
@@ -140,6 +140,14 @@
                   ],
                   "type": "object",
                   "additionalProperties": false
+                },
+                "connectionStringWo": {
+                  "description": "Connection String of the Diagnostic Storage Account.",
+                  "type": "string"
+                },
+                "connectionStringWoVersion": {
+                  "description": "An integer value used to trigger an update for connection_string_wo. Possible values are integers greater than 1.",
+                  "type": "number"
                 },
                 "id": {
                   "description": "Resource ID of the Diagnostic Storage Account.",
@@ -329,7 +337,7 @@
           "description": "THIS IS A BETA FIELD. It will be honored\nunless the Management Policies feature flag is disabled.\nInitProvider holds the same fields as ForProvider, with the exception\nof Identifier and other resource reference fields. The fields that are\nin InitProvider are merged into ForProvider when the resource is created.\nThe same fields are also added to the terraform ignore_changes hook, to\navoid updating them after creation. This is useful for fields that are\nrequired on creation, but we do not desire to update them after creation,\nfor example because of an external controller is managing them, like an\nautoscaler.",
           "properties": {
             "diagnosticEnabled": {
-              "description": "Whether the diagnostic log collection is enabled. Possible values are true and false. Defaults to false.",
+              "description": "Whether the diagnostic log collection is enabled. Defaults to false.",
               "type": "boolean"
             },
             "diagnosticStorageAccount": {
@@ -358,6 +366,14 @@
                   ],
                   "type": "object",
                   "additionalProperties": false
+                },
+                "connectionStringWo": {
+                  "description": "Connection String of the Diagnostic Storage Account.",
+                  "type": "string"
+                },
+                "connectionStringWoVersion": {
+                  "description": "An integer value used to trigger an update for connection_string_wo. Possible values are integers greater than 1.",
+                  "type": "number"
                 },
                 "id": {
                   "description": "Resource ID of the Diagnostic Storage Account.",
@@ -444,9 +460,6 @@
                   "additionalProperties": false
                 }
               },
-              "required": [
-                "connectionStringSecretRef"
-              ],
               "type": "object",
               "additionalProperties": false
             },
@@ -642,12 +655,20 @@
               "type": "string"
             },
             "diagnosticEnabled": {
-              "description": "Whether the diagnostic log collection is enabled. Possible values are true and false. Defaults to false.",
+              "description": "Whether the diagnostic log collection is enabled. Defaults to false.",
               "type": "boolean"
             },
             "diagnosticStorageAccount": {
               "description": "A diagnostic_storage_account block as defined below.",
               "properties": {
+                "connectionStringWo": {
+                  "description": "Connection String of the Diagnostic Storage Account.",
+                  "type": "string"
+                },
+                "connectionStringWoVersion": {
+                  "description": "An integer value used to trigger an update for connection_string_wo. Possible values are integers greater than 1.",
+                  "type": "number"
+                },
                 "id": {
                   "description": "Resource ID of the Diagnostic Storage Account.",
                   "type": "string"
@@ -722,6 +743,10 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "lastHandledReconcileAt": {
+          "description": "LastHandledReconcileAt holds the value of the most recent\nreconcile-requested-at annotation token that the controller has\nprocessed. Users can compare this to the annotation to determine\nwhether a reconcile request has been handled.",
+          "type": "string"
         },
         "observedGeneration": {
           "description": "ObservedGeneration is the latest metadata.generation\nwhich resulted in either a ready state, or stalled due to error\nit can not recover from without human intervention.",
